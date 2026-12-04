@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide Docker : l'affiche</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: patient, clair, pour un débutant
+   IDEA: un carnet de bord de mécano, étapes cochées une à une
+   PICTURE: l'affiche « LE GRAND DUEL » elle-même, en vrai, en tête
+   COLOUR and TYPE: glace #dff1f7, encre #06222e, rose #ff2e7e ; Space Grotesk + Inter
+   LAYOUT: titre puis affiche, liens de sections, étapes numérotées, encadré problèmes */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f9);--card:light-dark(#fff,#0c3242);--mute:light-dark(#3c5a66,#9fc1cd);--pink:#ff2e7e;--line:light-dark(#b9dbe6,#1d4b5c);--code:light-dark(#06222e,#021820);--codeink:#e6f4f9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:860px;margin:auto}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,48px);margin:0 0 10px}
+h2{font-size:26px;margin:44px 0 12px;display:flex;gap:12px;align-items:baseline}
+h2 .n{color:var(--pink)}
+h3{font-size:19px;margin:26px 0 8px}
+.lead{color:var(--mute);font-size:17px;max-width:62ch;margin:0}
+.poster{margin:24px 0 8px;background:#1a1a2e;color:#fff;border-radius:14px;padding:22px 14px;text-align:center;box-shadow:0 14px 34px -18px #06222e}
+.poster .t{font:700 clamp(24px,5vw,38px)/1 "Space Grotesk",sans-serif;color:gold;margin:0 0 16px}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;max-width:560px;margin:auto}
+.f{border-radius:10px;padding:14px 8px}.f b{display:block;font:700 22px "Space Grotesk",sans-serif}.f span{display:block;font-size:14px}
+.vs{font:700 22px "Space Grotesk",sans-serif}
+.cap{font-size:13px;color:var(--mute);text-align:center;margin:6px 0 0}
+.scroll{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);padding:8px 12px;border-radius:999px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.scroll a:hover,.scroll a:focus-visible{border-color:var(--pink);outline:none}
+@media(min-width:900px){nav.top{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:6px}}
+ol{padding-left:1.4em}li{margin:6px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:16px 0}
+.box.warn{border-left:6px solid var(--pink)}
+.box h3{margin-top:0}
+code{font:14px "JetBrains Mono",Consolas,monospace;background:light-dark(#cfe7ef,#123d4e);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.cb{position:relative;margin:10px 0 14px}
+pre{margin:0;background:var(--code);color:var(--codeink);border-radius:10px;padding:14px 16px;padding-right:84px;overflow-x:auto;font:14px/1.5 "JetBrains Mono",Consolas,monospace}
+pre code{background:none;padding:0;color:inherit;overflow-wrap:normal}
+.copy{position:absolute;top:8px;right:8px;font:600 13px Inter,sans-serif;background:#ff2e7e;color:#fff;border:0;border-radius:6px;padding:0 12px;min-height:34px;cursor:pointer}
+.copy:focus-visible{outline:3px solid gold}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;margin:10px 0 16px;font-size:15px}
+th{background:var(--ink);color:var(--bg);text-align:left;padding:8px 12px;font-weight:600}
+td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{white-space:nowrap}
+.ok{font-weight:600}
+footer{color:var(--mute);font-size:13px;margin-top:40px}
+@media(max-width:600px){table{font-size:13px}td:first-child{white-space:normal}.f b{font-size:18px}.f span{font-size:12px}}
+</style></head><body>
+<div class="band"><div class="wrap">
+<h1>Mon premier site avec Docker</h1>
+<p class="lead">Le récapitulatif de la séance, pas à pas sous Windows : WSL et Ubuntu, Docker Desktop, VS Code, puis l’affiche « LE GRAND DUEL » lancée sur localhost:8080.</p>
+
+<div class="poster" aria-label="Aperçu de l'affiche">
+ <p class="t">LE GRAND DUEL</p>
+ <div class="duel">
+  <div class="f" style="background:#e63946"><b>NIEU</b><span>le Dragon Basketteur 🐉🏀</span><span>Dunk de feu</span></div>
+  <div class="vs">VS</div>
+  <div class="f" style="background:#457b9d"><b>MOMO</b><span>le Boxeur 🥊💥</span><span>Uppercut éclair</span></div>
+ </div>
+</div>
+<p class="cap">Le résultat final, ouvert dans le navigateur à l’adresse localhost:8080.</p>
+
+<nav class="top"><ul class="scroll">
+ <li><a href="#wsl">1. WSL</a></li><li><a href="#docker">2. Docker</a></li><li><a href="#vscode">3. VS Code</a></li><li><a href="#code">4. Le code</a></li><li><a href="#lancer">5. Lancer</a></li><li><a href="#modifier">6. Modifier</a></li><li><a href="#problemes">Problèmes</a></li>
+</ul></nav>
+
+<div class="box"><h3>Le principe en une phrase</h3>On écrit une page web (<code>index.html</code>), on l’emballe dans une <b>image</b> Docker grâce à un <code>Dockerfile</code>, puis on lance cette image dans un <b>conteneur</b> qu’on ouvre dans le navigateur.</div>
+<div class="box"><h3>Ouvrir les outils</h3><b>PowerShell</b> : touche Windows, taper PowerShell (clic droit puis « Exécuter en tant qu’administrateur » si demandé).<br><b>Ubuntu</b> : touche Windows, taper Ubuntu.</div>
+
+<h2 id="wsl"><span class="n">1</span>Installer WSL et Ubuntu</h2>
+<p>WSL permet de faire tourner Linux (Ubuntu) à l’intérieur de Windows.</p>
+<ol>
+ <li>Ouvrir <b>PowerShell en administrateur</b> et taper :<pre><code>wsl --install -d Ubuntu</code></pre></li>
+ <li>Redémarrer l’ordinateur.</li>
+ <li>Ubuntu s’ouvre et demande un <b>nom d’utilisateur</b> (ici <code>nieu</code>) et un <b>mot de passe</b>. Pendant la saisie du mot de passe, rien ne s’affiche : c’est normal, tapez puis Entrée.</li>
+ <li>Mettre Ubuntu à jour (comme Windows Update) :<pre><code>sudo apt update &amp;&amp; sudo apt upgrade -y</code></pre></li>
+</ol>
+<table><thead><tr><th>Morceau</th><th>Signification</th></tr></thead><tbody>
+<tr><td><code>sudo</code></td><td>exécuter en administrateur (demande le mot de passe)</td></tr>
+<tr><td><code>apt update</code></td><td>récupère la liste des mises à jour disponibles</td></tr>
+<tr><td><code>apt upgrade</code></td><td>installe ces mises à jour</td></tr>
+<tr><td><code>-y</code></td><td>répond « oui » automatiquement</td></tr>
+<tr><td><code>&amp;&amp;</code></td><td>lance la 2e commande seulement si la 1re a réussi</td></tr></tbody></table>
+
+<h2 id="docker"><span class="n">2</span>Installer Docker Desktop</h2>
+<ol>
+ <li>Télécharger Docker Desktop sur <b>docker.com</b> et l’installer en gardant l’option <b>« Use WSL 2 »</b> cochée.</li>
+ <li>Redémarrer. Un compte Docker (avec votre e-mail) est possible, mais la connexion est facultative.</li>
+ <li>Dans Docker Desktop : <b>Settings &gt; Resources &gt; WSL Integration</b>, activer <b>Ubuntu</b>, puis Apply.</li>
+ <li>Dans Ubuntu, donner à votre utilisateur le droit d’utiliser Docker :<pre><code>sudo usermod -aG docker $USER</code></pre></li>
+ <li>Dans <b>PowerShell</b>, redémarrer WSL, puis rouvrir Ubuntu :<pre><code>wsl --shutdown</code></pre></li>
+ <li>Se placer dans son dossier personnel, puis tester Docker :<pre><code>cd ~
+docker run hello-world</code></pre></li>
+</ol>
+<p>Si <b>« Hello from Docker! »</b> s’affiche, Docker fonctionne. Si une question « platform metrics » apparaît, répondre <code>n</code>.</p>
+
+<h2 id="vscode"><span class="n">3</span>Installer VS Code et le relier à Ubuntu</h2>
+<ol>
+ <li>Télécharger VS Code sur <b>code.visualstudio.com</b> et l’installer sur Windows. Cocher <b>« Ajouter à PATH »</b> et les deux options <b>« Ouvrir avec Code »</b>.</li>
+ <li>Au démarrage, GitHub Copilot n’est pas nécessaire : cliquer <b>Skip</b>.</li>
+ <li>Dans les Extensions (Ctrl+Maj+X), installer <b>WSL</b> (éditeur Microsoft, badge vérifié) et <b>Docker</b>.</li>
+ <li>Cliquer sur le bouton <b>&gt;&lt;</b> tout en bas à gauche, puis <b>« Se connecter à WSL »</b>.</li>
+ <li>Vérifier que <b>« WSL: Ubuntu »</b> s’affiche en bas à gauche.</li>
+</ol>
+
+<h2 id="code"><span class="n">4</span>Écrire le code de l’affiche</h2>
+<ol>
+ <li>Dans Ubuntu, créer le dossier du projet :<pre><code>mkdir -p ~/projets/affiche</code></pre></li>
+ <li>Dans VS Code : <b>Fichier &gt; Ouvrir le dossier</b>, puis <code>/home/nieu/projets/affiche</code> (le dossier est vide, c’est normal).</li>
+ <li>Créer le fichier <code>index.html</code> et coller ce code :<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Le Grand Duel&lt;/title&gt;
+&lt;/head&gt;
+&lt;body style="background-color:#1a1a2e; color:white; font-family:Arial; text-align:center;"&gt;
+  &lt;h1 style="color:gold;"&gt;LE GRAND DUEL&lt;/h1&gt;
+  &lt;table border="1" cellpadding="20" style="margin:auto; border-collapse:collapse;"&gt;
+    &lt;tr&gt;
+      &lt;td style="background-color:#e63946;"&gt;
+        &lt;h2&gt;NIEU&lt;/h2&gt;
+        &lt;p&gt;le Dragon Basketteur 🐉🏀&lt;/p&gt;
+        &lt;p&gt;Attaque : Dunk de feu&lt;/p&gt;
+      &lt;/td&gt;
+      &lt;td&gt;&lt;h2&gt;VS&lt;/h2&gt;&lt;/td&gt;
+      &lt;td style="background-color:#457b9d;"&gt;
+        &lt;h2&gt;MOMO&lt;/h2&gt;
+        &lt;p&gt;le Boxeur 🥊💥&lt;/p&gt;
+        &lt;p&gt;Attaque : Uppercut éclair&lt;/p&gt;
+      &lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+ La ligne <code>&lt;meta charset="UTF-8"&gt;</code> est indispensable : sans elle, les emojis et les accents s’affichent en caractères bizarres.</li>
+ <li>Créer un fichier nommé exactement <code>Dockerfile</code> (<b>sans extension</b>) :<pre><code>FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+EXPOSE 80</code></pre></li>
+ <li>Enregistrer chaque fichier avec <b>Ctrl+S</b>.</li>
+</ol>
+<table><thead><tr><th>Instruction</th><th>Signification</th></tr></thead><tbody>
+<tr><td><code>FROM nginx:alpine</code></td><td>part d’une image toute prête contenant le serveur web Nginx (version légère)</td></tr>
+<tr><td><code>COPY …</code></td><td>copie votre <code>index.html</code> là où Nginx sert les pages</td></tr>
+<tr><td><code>EXPOSE 80</code></td><td>indique que le conteneur écoute sur le port 80</td></tr></tbody></table>
+
+<h2 id="lancer"><span class="n">5</span>Construire et lancer (build et run)</h2>
+<p>Ouvrir le terminal de VS Code : <b>Terminal &gt; Nouveau terminal</b>, puis :</p>
+<pre><code>docker build -t affiche .
+docker run -d --name affiche -p 8080:80 affiche</code></pre>
+<p class="ok">Ouvrir le navigateur à l’adresse http://localhost:8080 : l’affiche apparaît.</p>
+<table><thead><tr><th>Morceau</th><th>Signification</th></tr></thead><tbody>
+<tr><td><code>docker build</code></td><td>fabrique l’image à partir du Dockerfile</td></tr>
+<tr><td><code>-t affiche</code></td><td>donne le nom « affiche » à l’image</td></tr>
+<tr><td><code>.</code></td><td>le Dockerfile est dans le dossier actuel</td></tr>
+<tr><td><code>docker run</code></td><td>démarre un conteneur à partir de l’image</td></tr>
+<tr><td><code>-d</code></td><td>en arrière-plan (le terminal reste libre)</td></tr>
+<tr><td><code>--name affiche</code></td><td>nomme le conteneur « affiche »</td></tr>
+<tr><td><code>-p 8080:80</code></td><td>le port 8080 de Windows mène au port 80 du conteneur</td></tr></tbody></table>
+
+<h2 id="modifier"><span class="n">6</span>Modifier la page et relancer</h2>
+<ol>
+ <li>Modifier <code>index.html</code>, puis Ctrl+S.</li>
+ <li>Supprimer l’ancien conteneur, reconstruire et relancer :<pre><code>docker rm -f affiche
+docker build -t affiche .
+docker run -d --name affiche -p 8080:80 affiche</code></pre></li>
+ <li>Dans le navigateur, <b>Ctrl+F5</b> pour recharger sans cache.</li>
+</ol>
+<h3>Commandes utiles</h3>
+<table><thead><tr><th>Commande</th><th>Rôle</th></tr></thead><tbody>
+<tr><td><code>docker ps</code></td><td>liste les conteneurs en marche</td></tr>
+<tr><td><code>docker images</code></td><td>liste les images</td></tr>
+<tr><td><code>docker logs affiche</code></td><td>affiche le journal du conteneur</td></tr>
+<tr><td><code>docker stop affiche</code></td><td>arrête le conteneur</td></tr>
+<tr><td><code>docker start affiche</code></td><td>le redémarre</td></tr></tbody></table>
+<h3>Tout arrêter en fin de séance</h3>
+<ol>
+ <li>Clic droit sur la <b>baleine</b> Docker (près de l’horloge), puis <b>Quit Docker Desktop</b>.</li>
+ <li>Dans PowerShell : <code>wsl --shutdown</code></li>
+</ol>
+
+<div class="box warn" id="problemes"><h3>Problèmes rencontrés et solutions</h3><ul>
+ <li><b>« permission denied … docker.sock »</b> : taper <code>sudo usermod -aG docker $USER</code>, puis <code>wsl --shutdown</code> dans PowerShell, et rouvrir Ubuntu.</li>
+ <li><b>« code . » donne « command not found »</b> : ne PAS lancer <code>sudo snap install code</code>. Ouvrir VS Code sur Windows, bouton <b>&gt;&lt;</b> en bas à gauche, puis « Se connecter à WSL ».</li>
+ <li><b>Terminal ouvert dans /mnt/c/WINDOWS/system32</b> : ne pas travailler là, taper <code>cd ~</code>.</li>
+ <li><b>Emojis ou accents bizarres</b> : ajouter <code>&lt;meta charset="UTF-8"&gt;</code> dans <code>&lt;head&gt;</code>.</li>
+ <li><b>La page ne change pas</b> : <code>docker rm -f affiche</code>, rebuild, run, puis Ctrl+F5.</li>
+</ul></div>
+<footer>Guide de la séance du 4 décembre 2026. <a href="Guide_Docker_Affiche.docx" style="color:inherit">Télécharger la version Word</a></footer>
+</div></div>
+<script>{
+for(const p of document.querySelectorAll('pre')){const w=document.createElement('div');w.className='cb';p.replaceWith(w);w.appendChild(p);
+ const b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Copier';w.appendChild(b);
+ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(p.innerText);b.textContent='Copié !'}catch(e){b.textContent='Sélectionnez le texte'}setTimeout(()=>b.textContent='Copier',1800)});}
+}</script>
+</body></html>
