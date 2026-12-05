@@ -55,8 +55,8 @@ blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--pink);bac
 <div class="band"><div class="wrap">
 <a class="back" href="../guide-docker/">← Retour au guide Docker</a>
 <h1>Maîtriser les postes DevOps, CI/CD, production et batch</h1>
-<p class="lead">Un programme pour bien comprendre 8 postes et réussir les entretiens <strong>sans faire de bullshit</strong> devant un tech ou un manager : ce que fait la personne chaque jour, les outils, les questions fréquentes avec une réponse « tech » et une réponse « manager », les pièges, des exercices (solutions à la fin) et un plan sur 6 semaines.</p>
-<nav class="top"><ul class="scroll"><li><a href="#regle">0. Règle d’or</a></li><li><a href="#comparatif">1. Les 8 postes</a></li><li><a href="#tpo">2. TPO</a></li><li><a href="#cicd">3. CI/CD</a></li><li><a href="#integration">4. Intégration</a></li><li><a href="#devops">5. DevOps</a></li><li><a href="#devsecops">6. DevSecOps</a></li><li><a href="#production">7. Production</a></li><li><a href="#batch">8. Batch / Control-M</a></li><li><a href="#resilience">9. Résilience</a></li><li><a href="#plan">10. Plan 6 semaines</a></li><li><a href="#solutions">Solutions</a></li></ul></nav>
+<p class="lead">Un programme pour bien comprendre 9 postes et réussir les entretiens <strong>sans faire de bullshit</strong> devant un tech ou un manager : ce que fait la personne chaque jour, les outils, les questions fréquentes avec une réponse « tech » et une réponse « manager », les pièges, des exercices (solutions à la fin) et un plan sur 6 semaines.</p>
+<nav class="top"><ul class="scroll"><li><a href="#regle">0. Règle d’or</a></li><li><a href="#comparatif">1. Les 9 postes</a></li><li><a href="#tpo">2. TPO</a></li><li><a href="#cicd">3. CI/CD</a></li><li><a href="#integration">4. Intégration</a></li><li><a href="#devops">5. DevOps</a></li><li><a href="#devsecops">6. DevSecOps</a></li><li><a href="#production">7. Production</a></li><li><a href="#batch">8. Batch / Control-M</a></li><li><a href="#resilience">9. Résilience</a></li><li><a href="#windows">10. Windows</a></li><li><a href="#plan">11. Plans de révision</a></li><li><a href="#solutions">Solutions</a></li></ul></nav>
 
 <h2 id="regle">0. La règle d’or : être honnête et concret</h2>
 <p>Un recruteur tech repère en 30 secondes quelqu’un qui récite. Ce qui trahit : des mots à la mode sans exemple, « on a fait » sans dire ce que <em>toi</em> tu as fait, des chiffres inventés, et le blanc quand il demande « et si ça casse ? ». Ce qui rassure : un exemple réel, même petit, une commande précise, et savoir dire où s’arrête ce que tu sais.</p>
@@ -171,7 +171,7 @@ blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--pink);bac
 <li>« Comment se passe l’intégration d’un nouveau : binôme, documentation ? »</li>
 <li>« Quel serait mon premier objectif à 3 mois ? »</li>
 </ul>
-<h2 id="comparatif">1. Les 8 postes d’un coup d’œil</h2>
+<h2 id="comparatif">1. Les 9 postes d’un coup d’œil</h2>
 <p>Image simple : une <strong>usine qui fabrique et livre des colis</strong> (les logiciels).</p>
 <table>
 <colgroup>
@@ -232,6 +232,12 @@ blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--pink);bac
 <td>RTO / RPO, sauvegardes, réplication, site de secours, CMDB, ITIL, ISO 22301</td>
 </tr>
 <tr class="even">
+<td>Ingénieur Système Windows</td>
+<td>Le gardien de l’immeuble : badges, règlement, entretien</td>
+<td>Administrer Windows Server, Active Directory, GPO, DNS, patchs et virtualisation</td>
+<td>Windows Server, AD, GPO, PowerShell, WSUS / SCCM, VMware, Hyper-V</td>
+</tr>
+<tr class="odd">
 <td>Batch operations</td>
 <td>L’équipe de nuit qui lance les grosses commandes dans le bon ordre</td>
 <td>Piloter les traitements planifiés (jobs), relancer et escalader</td>
@@ -242,7 +248,7 @@ blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--pink);bac
 <h3 id="ce-qui-les-relie">Ce qui les relie</h3>
 <ul>
 <li><strong>Build</strong> (construire) : TPO, CI/CD, DevOps, DevSecOps.</li>
-<li><strong>Run</strong> (faire tourner) : IT Production, Batch operations, Résilience.</li>
+<li><strong>Run</strong> (faire tourner) : IT Production, Ingénieur Système Windows, Batch operations, Résilience.</li>
 <li><strong>Entre les deux</strong> : Integration engineer, qui fait passer une version du build au run.</li>
 <li><strong>Les bases communes</strong> (à travailler en premier) : Linux, shell, Git, logs, réseau de base, et savoir expliquer simplement.</li>
 </ul>
@@ -1533,7 +1539,245 @@ les inclure dans les tests.</p></details>
 <li><strong>R2.</strong> Écris le plan d’un test de bascule en 6 étapes pour une appli web avec une base de données.</li>
 <li><strong>R3.</strong> Cite 3 SPOF possibles dans une appli « serveur web + base Oracle + batch de nuit », et une parade pour chacun.</li>
 </ul>
-<h2 id="plan">10. Plan d’apprentissage sur 6 semaines</h2>
+<h2 id="windows">10. Ingénieur Système Windows</h2>
+<h3 id="au-quotidien-8">Au quotidien</h3>
+<p><strong>Analogie</strong> : le <strong>gardien de l’immeuble de bureaux</strong> de l’entreprise. Il gère les badges (les comptes, Active Directory), le règlement intérieur appliqué à tous (les GPO), l’annuaire et le standard (DNS, DHCP), l’entretien régulier (les patchs), et les étages loués à la demande (les machines virtuelles).</p>
+<ul>
+<li>Administrer les serveurs <strong>Windows Server</strong> : installation, configuration, mises à jour.</li>
+<li>Gérer <strong>Active Directory</strong>, les <strong>GPO</strong>, le <strong>DNS</strong> et le <strong>DHCP</strong>.</li>
+<li>Faire tourner la <strong>virtualisation</strong> (VMware vCenter ou Hyper-V) et le stockage associé.</li>
+<li>Patcher sans casser la production : <strong>WSUS</strong>, <strong>SCCM / MECM</strong>.</li>
+<li>Superviser, traiter les incidents de niveau 2 et 3, automatiser en <strong>PowerShell</strong>.</li>
+<li>Appliquer la <strong>sécurité</strong> : comptes admin séparés, moindre privilège, LAPS, sauvegardes.</li>
+</ul>
+<h3 id="les-domaines-à-réviser-avec-leurs-commandes">Les domaines à réviser, avec leurs commandes</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Domaine</th>
+<th>L’essentiel</th>
+<th>Commandes / outils</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Active Directory (AD DS)</strong></td>
+<td>L’annuaire : comptes, groupes, ordinateurs, rangés en <strong>OU</strong>. Les <strong>contrôleurs de domaine (DC)</strong> se répliquent entre eux. L’authentification passe par <strong>Kerberos</strong>. 5 rôles spéciaux : les <strong>FSMO</strong></td>
+<td><code>Get-ADUser jdupont -Properties *</code> · <code>Get-ADComputer</code> · <code>repadmin /replsummary</code> · <code>dcdiag</code> · <code>netdom query fsmo</code></td>
+</tr>
+<tr class="even">
+<td><strong>GPO</strong> (stratégies de groupe)</td>
+<td>Des réglages appliqués automatiquement aux postes et serveurs, liés à une OU. Ordre d’application : <strong>local, site, domaine, OU</strong> (la dernière gagne)</td>
+<td><code>gpupdate /force</code> · <code>gpresult /r</code> (quelles GPO s’appliquent) · <code>gpresult /h rapport.html</code></td>
+</tr>
+<tr class="odd">
+<td><strong>DNS</strong></td>
+<td>Traduit les noms en adresses. AD <strong>dépend</strong> du DNS : beaucoup de « problèmes AD » sont des problèmes DNS</td>
+<td><code>nslookup srv01</code> · <code>Resolve-DnsName srv01</code> · <code>ipconfig /flushdns</code> · <code>ipconfig /all</code></td>
+</tr>
+<tr class="even">
+<td><strong>DHCP</strong></td>
+<td>Donne les adresses IP automatiquement (étendues, baux, réservations)</td>
+<td><code>Get-DhcpServerv4Scope</code> · <code>ipconfig /release</code> puis <code>/renew</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Patching</strong></td>
+<td><strong>WSUS</strong> distribue les mises à jour Microsoft ; <strong>SCCM</strong> (aujourd’hui MECM / ConfigMgr) gère aussi les déploiements de logiciels et l’inventaire. On patche par vagues : test, puis serveurs non critiques, puis critiques</td>
+<td><code>Get-HotFix</code> · <code>wuauclt</code> (ancien) · fenêtres de maintenance</td>
+</tr>
+<tr class="even">
+<td><strong>Virtualisation</strong></td>
+<td><strong>VMware</strong> (ESXi, vCenter, voir plus haut) ou <strong>Hyper-V</strong> (celle de Microsoft, gérée avec Hyper-V Manager ou SCVMM ; <em>Live Migration</em> = l’équivalent de vMotion)</td>
+<td><code>Get-VM</code> (Hyper-V)</td>
+</tr>
+<tr class="odd">
+<td><strong>Haute disponibilité</strong></td>
+<td><strong>Failover Cluster</strong> Windows : si un nœud tombe, le service bascule sur l’autre</td>
+<td><code>Get-ClusterNode</code> · <code>Get-ClusterGroup</code></td>
+</tr>
+<tr class="even">
+<td><strong>Supervision</strong></td>
+<td>Journaux d’événements, compteurs de performance, outils centraux (SCOM ou Nagios, Centreon, ScienceLogic)</td>
+<td><code>Get-WinEvent -LogName System -MaxEvents 20</code> · <code>perfmon</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Sécurité</strong></td>
+<td>Comptes admin <strong>séparés</strong> des comptes normaux, moindre privilège, <strong>LAPS</strong> (mot de passe admin local unique par machine), BitLocker, Defender, patchs à jour, accès admin par <strong>bastion</strong></td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td><strong>Réseau de base</strong></td>
+<td>Le serveur répond-il, le port est-il ouvert ?</td>
+<td><code>Test-NetConnection srv01 -Port 443</code> · <code>ping</code> · <code>tracert</code></td>
+</tr>
+</tbody>
+</table>
+<details><summary><strong>Un utilisateur n’arrive plus à se connecter au domaine. Par quoi
+commences-tu ?</strong></summary><p>🔧 Tech : « Un seul utilisateur ou tout le monde ? Si c’est un seul :
+compte verrouillé, désactivé ou mot de passe expiré
+(<code>Get-ADUser -Properties LockedOut,Enabled,PasswordExpired</code>).
+Si c’est plusieurs : DNS (le poste trouve-t-il le contrôleur de domaine
+?), santé des DC (<code>dcdiag</code>), réplication
+(<code>repadmin</code>), et <strong>l’heure</strong> : Kerberos refuse
+si l’horloge a plus de 5 minutes d’écart. »</p>
+<p>👔 Manager : « Je mesure d’abord combien de personnes sont touchées :
+un compte, c’est une demande ; tout un site, c’est un incident majeur.
+»</p></details>
+<details><summary><strong>Une GPO ne s’applique pas. Que vérifies-tu ?</strong></summary><p>🔧 Tech : « <code>gpresult /r</code> sur la machine : la GPO
+apparaît-elle, refusée ou absente ? Ensuite : la machine ou
+l’utilisateur est-il dans la bonne OU, le filtrage de sécurité ou WMI
+l’exclut-il, une GPO plus prioritaire écrase-t-elle le réglage, la
+réplication entre DC est-elle à jour ? Puis <code>gpupdate /force</code>
+et je revérifie. »</p></details>
+<details><summary><strong>Comment patches-tu des serveurs critiques qui tournent 24 h sur
+24 ?</strong></summary><p>🔧 Tech : « Par vagues : d’abord un environnement de test, puis des
+serveurs moins critiques, puis les critiques. Sur un cluster ou une
+paire en haute disponibilité, je patche un nœud à la fois en basculant
+le service. Snapshot ou sauvegarde avant, vérifications après, retour
+arrière prêt. »</p>
+<p>👔 Manager : « Fenêtres de maintenance validées avec l’exploitation,
+changement validé, et un équilibre clair entre le risque de patcher et
+le risque de <strong>ne pas</strong> patcher une faille de sécurité.
+»</p></details>
+<details><summary><strong>Hyper-V ou VMware ?</strong></summary><p>🔧 Tech : « Ce sont deux hyperviseurs qui font la même chose : faire
+tourner des VM. VMware avec ESXi et vCenter, Hyper-V intégré à Windows
+Server avec Hyper-V Manager ou SCVMM. vMotion chez l’un, Live Migration
+chez l’autre. J’ai pratiqué VMware vCenter ; Hyper-V, je connais le
+principe. »</p></details>
+<div class="box">
+<p><strong>VMware : les 5 mots à savoir expliquer</strong></p>
+<ul>
+<li><strong>vMotion</strong> : déplacer une VM allumée d’un serveur ESXi à un autre, sans coupure.</li>
+<li><strong>HA</strong> : si un serveur ESXi tombe, ses VM redémarrent automatiquement sur un autre (avec une courte coupure).</li>
+<li><strong>DRS</strong> : répartit automatiquement les VM selon la charge.</li>
+<li><strong>Snapshot</strong> : une photo de la VM à un instant, pratique <strong>avant une mise à jour</strong> ; ce n’est <strong>pas une sauvegarde</strong> et il ne faut pas le garder longtemps (il grossit et ralentit la VM).</li>
+<li><strong>Template</strong> : une VM modèle pour créer de nouvelles VM identiques.</li>
+</ul>
+</div>
+<div class="box">
+<p><strong>PowerShell à savoir écrire de mémoire</strong></p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">Get-Service</span> <span class="op">-</span>Name Spooler <span class="op">|</span> <span class="fu">Restart-Service</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">Get-Service</span> <span class="op">|</span> <span class="fu">Where-Object</span> Status <span class="op">-</span>eq <span class="st">&#39;Stopped&#39;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">Get-ChildItem</span> D<span class="op">:</span>\logs <span class="op">-</span>Recurse <span class="op">|</span> <span class="fu">Where-Object</span> LastWriteTime <span class="op">-</span>lt <span class="op">(</span><span class="fu">Get-Date</span><span class="op">).</span><span class="fu">AddDays</span><span class="op">(-</span>30<span class="op">)</span> <span class="op">|</span> <span class="fu">Remove-Item</span> <span class="op">-</span>WhatIf</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">Get-EventLog</span> <span class="op">-</span>LogName System <span class="op">-</span>EntryType Error <span class="op">-</span>Newest 20</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">Invoke-Command</span> <span class="op">-</span>ComputerName SRV01<span class="op">,</span>SRV02 <span class="op">-</span>ScriptBlock <span class="op">{</span> <span class="fu">Get-Service</span> W32Time <span class="op">}</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">Get-PSDrive</span> <span class="op">-</span>PSProvider FileSystem   <span class="co"># espace disque</span></span></code></pre></div>
+<p><code>-WhatIf</code> montre ce qui serait supprimé sans rien supprimer : dis-le, ça montre de la prudence en production.</p>
+</div>
+<h3 id="les-outils-quon-cite-souvent-dans-les-offres">Les outils qu’on cite souvent dans les offres</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Outil</th>
+<th>En simple</th>
+<th>Le mot qui montre que tu as compris</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>vRA</strong> (renommé Aria Automation)</td>
+<td>Un <strong>catalogue en libre-service</strong> pour commander une VM créée automatiquement selon un modèle</td>
+<td>« blueprint, catalogue, approbation »</td>
+</tr>
+<tr class="even">
+<td><strong>vROps</strong> (renommé Aria Operations)</td>
+<td>La <strong>supervision de VMware</strong> : performance, capacité, prévision de saturation</td>
+<td>« capacité, right-sizing »</td>
+</tr>
+<tr class="odd">
+<td><strong>OpenShift</strong></td>
+<td>La version <strong>Red Hat de Kubernetes</strong>, avec console web et sécurité renforcée</td>
+<td>« projets, routes, <code>oc get pods</code> »</td>
+</tr>
+<tr class="even">
+<td><strong>Veeam</strong></td>
+<td>La <strong>sauvegarde des VM</strong> : jobs, points de restauration, restauration de fichiers ou de VM entières</td>
+<td>« une sauvegarde ne compte que si on l’a restaurée »</td>
+</tr>
+<tr class="odd">
+<td><strong>SAN</strong> (baie de stockage)</td>
+<td>Des disques partagés (LUN) présentés aux serveurs ESXi, qui deviennent des datastores</td>
+<td>« LUN, zoning, multipathing »</td>
+</tr>
+</tbody>
+</table>
+<details><summary><strong>Snapshot ou sauvegarde ?</strong></summary><p>🔧 Tech : le snapshot est une photo temporaire sur le même stockage,
+utile juste avant une mise à jour. La sauvegarde (Veeam par exemple) est
+une copie ailleurs, conservée, restaurable même si le stockage principal
+est perdu. Un snapshot gardé des semaines ralentit la VM et remplit le
+datastore.</p>
+<p>👔 Manager : le snapshot sert à revenir vite en arrière après un
+changement ; seule la sauvegarde protège contre la perte des
+données.</p></details>
+<details><summary><strong>Un serveur Windows critique ne répond plus. Que fais-tu
+?</strong></summary><p>🔧 Tech : impact et procédure d’abord. Puis : la VM tourne-t-elle
+dans vCenter (console, CPU, mémoire, datastore plein ?), le réseau
+(<code>Test-NetConnection</code>), les journaux d’événements
+(<code>Get-WinEvent</code>), les services arrêtés, l’espace disque. Je
+note l’état avant de redémarrer, je rétablis, je vérifie, je trace, puis
+je cherche la cause.</p>
+<p>👔 Manager : rétablir vite et proprement, communiquer, puis une
+analyse de cause pour que ça ne revienne pas.</p></details>
+<div class="warn box">
+<p><strong>Piège</strong> : « je maîtrise Windows Server ». Un tech va te demander <code>gpresult</code>, les FSMO, la différence entre snapshot et sauvegarde, une commande PowerShell. Dis ce que tu as fait vraiment, et sache expliquer le reste.</p>
+</div>
+<h3 id="exercices-8">Exercices</h3>
+<p>À faire dans <strong>PowerShell sur ton PC Windows</strong> (clic droit sur le menu Démarrer, « Terminal »). Les commandes Active Directory demandent un domaine : pour aller plus loin, tu peux installer une version d’évaluation gratuite de Windows Server dans une VM.</p>
+<ul>
+<li><strong>W1.</strong> Affiche les services arrêtés de ton PC, puis seulement leur nom, triés par ordre alphabétique.</li>
+<li><strong>W2.</strong> Crée un dossier <code>C:\test-logs</code> avec 3 fichiers, puis écris la commande qui <strong>montrerait</strong> la suppression de ces fichiers, sans rien supprimer.</li>
+<li><strong>W3.</strong> Vérifie que <code>github.com</code> répond sur le port 443, et affiche son adresse IP.</li>
+<li><strong>W4.</strong> Lance <code>gpresult /r</code> sur ton PC. Quelles informations vois-tu ? (Sur un PC personnel hors domaine, il y en a peu : explique pourquoi.)</li>
+<li><strong>W5.</strong> Explique à voix haute, en 1 minute chacun : (a) un utilisateur ne peut plus se connecter au domaine ; (b) une GPO ne s’applique pas ; (c) comment patcher des serveurs critiques 24 h sur 24.</li>
+</ul>
+<h2 id="plan">11. Plan d’apprentissage</h2>
+<h3 id="plan-express-un-entretien-la-semaine-prochaine">Plan express : un entretien la semaine prochaine</h3>
+<p>Quand l’entretien est dans quelques jours, on ne cherche plus à tout apprendre : on <strong>révise ce que le poste demande</strong>, et on s’entraîne <strong>à voix haute</strong>.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quand</th>
+<th>Quoi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>J−5 à J−4</strong></td>
+<td>Lire l’offre ligne par ligne. Pour chaque ligne : un exemple vrai de ton parcours, ou la phrase honnête si tu ne l’as pas fait (partie 0). Relire la partie du guide qui correspond au poste.</td>
+</tr>
+<tr class="even">
+<td><strong>J−3</strong></td>
+<td>Faire les exercices du poste (2 h maximum). Apprendre les commandes clés par écrit, de mémoire.</td>
+</tr>
+<tr class="odd">
+<td><strong>J−2</strong></td>
+<td>Préparer la présentation d’une minute et 3 histoires (un résultat chiffré, un incident, une amélioration). Les dire à voix haute, en se chronométrant.</td>
+</tr>
+<tr class="even">
+<td><strong>J−1</strong></td>
+<td>Entretien blanc de 30 minutes (avec Momo, un proche, ou devant un miroir) : les questions du poste, en version tech puis manager. Relire ses questions à poser. Dormir.</td>
+</tr>
+<tr class="odd">
+<td><strong>Jour J</strong></td>
+<td>Relire sa fiche 1 page. Arriver ou se connecter 10 minutes avant. Parler lentement, une minute par réponse, un exemple à chaque fois.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="plan-long-sur-6-semaines">Plan long sur 6 semaines</h3>
 <p>Environ <strong>1 h par jour en semaine</strong> et une séance plus longue le week-end. Chaque semaine finit par un <strong>oral</strong> : explique à voix haute (ou à Momo) les questions de la partie, avec la version tech et la version manager.</p>
 <table>
 <colgroup>
@@ -1583,8 +1827,8 @@ les inclure dans les tests.</p></details>
 </tr>
 <tr class="even">
 <td>6</td>
-<td>TPO, résilience et entretiens blancs</td>
-<td>Parties 2 et 9, exercices T1, T2, R1 à R3 ; partie 0 ; 2 entretiens blancs (un tech, un manager)</td>
+<td>TPO, résilience, Windows et entretiens blancs</td>
+<td>Parties 2, 9 et 10, exercices T1, T2, R1 à R3, W1 à W5 ; partie 0 ; 2 entretiens blancs (un tech, un manager)</td>
 <td>Tu fais ta présentation en 1 minute sans lire</td>
 </tr>
 </tbody>
@@ -1608,15 +1852,15 @@ les inclure dans les tests.</p></details>
 <div class="box">
 <p><strong>C1.</strong> Build : entrée = le code (index.html, Dockerfile) ; sortie = une image. Test : entrée = l’image ou le code ; sortie = OK/KO. Package : entrée = l’image testée ; sortie = l’image taguée (<code>v1</code>, ou le hash du commit) poussée dans un registry. Deploy : entrée = l’image du registry ; sortie = le site en ligne.</p>
 <p><strong>C2.</strong> Fichier <code>.github/workflows/build.yml</code> :</p>
-<div class="sourceCode" id="cb12"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> build</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">on</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">push</span><span class="kw">]</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">jobs</span><span class="kw">:</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">build</span><span class="kw">:</span></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v4</span></span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">run</span><span class="kw">:</span><span class="at"> docker build -t affiche:${{ github.sha }} .</span></span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">run</span><span class="kw">:</span><span class="at"> docker run -d -p 8080:80 --name test affiche:${{ github.sha }} &amp;&amp; sleep 2 &amp;&amp; curl -s localhost:8080 | grep &quot;LE GRAND DUEL&quot;</span></span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> build</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">on</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">push</span><span class="kw">]</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">jobs</span><span class="kw">:</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">build</span><span class="kw">:</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v4</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">run</span><span class="kw">:</span><span class="at"> docker build -t affiche:${{ github.sha }} .</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">run</span><span class="kw">:</span><span class="at"> docker run -d -p 8080:80 --name test affiche:${{ github.sha }} &amp;&amp; sleep 2 &amp;&amp; curl -s localhost:8080 | grep &quot;LE GRAND DUEL&quot;</span></span></code></pre></div>
 <p>Pousse-le ; l’onglet <strong>Actions</strong> du dépôt montre le pipeline. Le dernier <code>run</code> est un vrai petit test : si le titre n’est pas trouvé, <code>grep</code> renvoie 1 et le pipeline devient rouge.</p>
 <p><strong>C3.</strong> Rolling : on remplace les serveurs un par un, pas de coupure, mais pendant un moment deux versions tournent. Blue/green : la nouvelle version tourne à côté, on bascule tout le trafic d’un coup, retour arrière immédiat, mais il faut le double de ressources. Canary : on envoie une petite part des utilisateurs sur la nouvelle version, on observe, puis on augmente.</p>
 </div>
@@ -1627,10 +1871,10 @@ les inclure dans les tests.</p></details>
 <div class="box">
 <p><strong>O1.</strong> Premier passage : les tâches nginx et copie sont <code>changed</code> (ou <code>ok</code> si nginx était déjà là). Deuxième passage : tout est <code>ok</code>, <code>changed=0</code>. C’est l’idempotence.</p>
 <p><strong>O2.</strong> Ajouter à la liste <code>tasks</code> :</p>
-<div class="sourceCode" id="cb13"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> nginx est démarré</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">name</span><span class="kw">:</span><span class="at"> nginx</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">state</span><span class="kw">:</span><span class="at"> started</span></span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> nginx est démarré</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">name</span><span class="kw">:</span><span class="at"> nginx</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">state</span><span class="kw">:</span><span class="at"> started</span></span></code></pre></div>
 <p>Dans WSL sans systemd, le module peut échouer ; dans ce cas, c’est normal, explique-le : sur un vrai serveur Linux, ce module fonctionne.</p>
 <p><strong>O3.</strong> « Terraform construit la maison (crée les VM, le réseau, le cluster), Ansible la meuble (installe et configure les logiciels dedans). »</p>
 </div>
@@ -1646,30 +1890,37 @@ les inclure dans les tests.</p></details>
 </div>
 <div class="box">
 <p><strong>B1.</strong> Dans <code>~/projets/batch</code>, crée trois scripts :</p>
-<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/projets/batch <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> ~/projets/batch</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;#!/bin/bash\necho &quot;Job1 : extraction&quot;\nexit 0\n&#39;</span> <span class="op">&gt;</span> job1.sh</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;#!/bin/bash\necho &quot;Job2 : calcul&quot;\nexit 0\n&#39;</span> <span class="op">&gt;</span> job2.sh</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;#!/bin/bash\necho &quot;Job3 : envoi&quot;\nexit 0\n&#39;</span> <span class="op">&gt;</span> job3.sh</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x job<span class="pp">*</span>.sh</span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/projets/batch <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> ~/projets/batch</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;#!/bin/bash\necho &quot;Job1 : extraction&quot;\nexit 0\n&#39;</span> <span class="op">&gt;</span> job1.sh</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;#!/bin/bash\necho &quot;Job2 : calcul&quot;\nexit 0\n&#39;</span> <span class="op">&gt;</span> job2.sh</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;#!/bin/bash\necho &quot;Job3 : envoi&quot;\nexit 0\n&#39;</span> <span class="op">&gt;</span> job3.sh</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x job<span class="pp">*</span>.sh</span></code></pre></div>
 <p>Puis la chaîne <code>chaine.sh</code>, qui accepte un numéro de reprise :</p>
-<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Usage : ./chaine.sh [numéro du job de départ]</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="va">DEPART</span><span class="op">=</span><span class="va">${1</span><span class="op">:-</span>1<span class="va">}</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> 1 2 3<span class="kw">;</span> <span class="cf">do</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="bu">[</span> <span class="st">&quot;</span><span class="va">$i</span><span class="st">&quot;</span> <span class="ot">-lt</span> <span class="st">&quot;</span><span class="va">$DEPART</span><span class="st">&quot;</span> <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="cf">continue</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">date</span> +%T<span class="va">)</span><span class="st"> Lancement job</span><span class="va">$i</span><span class="st">&quot;</span> <span class="kw">|</span> <span class="fu">tee</span> <span class="at">-a</span> chaine.log</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="ex">./job</span><span class="va">$i</span><span class="ex">.sh</span> <span class="op">&gt;&gt;</span> chaine.log <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span></span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="va">RC</span><span class="op">=</span><span class="va">$?</span></span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="bu">[</span> <span class="va">$RC</span> <span class="ot">-ne</span> 0 <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">date</span> +%T<span class="va">)</span><span class="st"> job</span><span class="va">$i</span><span class="st"> ENDED NOT OK (code </span><span class="va">$RC</span><span class="st">) : chaîne arrêtée&quot;</span> <span class="kw">|</span> <span class="fu">tee</span> <span class="at">-a</span> chaine.log</span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">exit</span> <span class="va">$RC</span></span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">date</span> +%T<span class="va">)</span><span class="st"> job</span><span class="va">$i</span><span class="st"> ENDED OK&quot;</span> <span class="kw">|</span> <span class="fu">tee</span> <span class="at">-a</span> chaine.log</span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div>
+<div class="sourceCode" id="cb16"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Usage : ./chaine.sh [numéro du job de départ]</span></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="va">DEPART</span><span class="op">=</span><span class="va">${1</span><span class="op">:-</span>1<span class="va">}</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> 1 2 3<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="bu">[</span> <span class="st">&quot;</span><span class="va">$i</span><span class="st">&quot;</span> <span class="ot">-lt</span> <span class="st">&quot;</span><span class="va">$DEPART</span><span class="st">&quot;</span> <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="cf">continue</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">date</span> +%T<span class="va">)</span><span class="st"> Lancement job</span><span class="va">$i</span><span class="st">&quot;</span> <span class="kw">|</span> <span class="fu">tee</span> <span class="at">-a</span> chaine.log</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="ex">./job</span><span class="va">$i</span><span class="ex">.sh</span> <span class="op">&gt;&gt;</span> chaine.log <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span></span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>  <span class="va">RC</span><span class="op">=</span><span class="va">$?</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="bu">[</span> <span class="va">$RC</span> <span class="ot">-ne</span> 0 <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">date</span> +%T<span class="va">)</span><span class="st"> job</span><span class="va">$i</span><span class="st"> ENDED NOT OK (code </span><span class="va">$RC</span><span class="st">) : chaîne arrêtée&quot;</span> <span class="kw">|</span> <span class="fu">tee</span> <span class="at">-a</span> chaine.log</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">exit</span> <span class="va">$RC</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">date</span> +%T<span class="va">)</span><span class="st"> job</span><span class="va">$i</span><span class="st"> ENDED OK&quot;</span> <span class="kw">|</span> <span class="fu">tee</span> <span class="at">-a</span> chaine.log</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div>
 <p><code>chmod +x chaine.sh</code> puis <code>./chaine.sh</code>.</p>
 <p><strong>B2.</strong> Mets <code>exit 1</code> dans <code>job2.sh</code>, lance <code>./chaine.sh</code> : le job 2 est « ENDED NOT OK » et le job 3 ne part pas. Remets <code>exit 0</code>, puis <code>./chaine.sh 2</code> : la reprise repart du job 2 sans refaire le job 1. C’est exactement l’idée d’un Rerun dans Control-M.</p>
 <p><strong>B3.</strong> <code>0 22 1 * * /opt/batch/fin_de_mois.sh</code></p>
 <p><strong>B4.</strong> Exemple : « Job2 (calcul) en erreur : 1. Lire la sortie dans chaine.log. 2. Si le message est “fichier absent”, vérifier l’arrivée du fichier d’entrée ; s’il est arrivé, relancer avec <code>./chaine.sh 2</code>. 3. Si autre erreur, ou deuxième échec : ne pas relancer, appeler l’astreinte applicative. 4. Ne jamais forcer la suite (pas de Set to OK) sans accord du responsable. Heure limite : la chaîne doit être finie à 6 h. »</p>
+</div>
+<div class="box">
+<p><strong>W1.</strong> <code>Get-Service | Where-Object Status -eq 'Stopped'</code> puis <code>Get-Service | Where-Object Status -eq 'Stopped' | Sort-Object Name | Select-Object Name</code>.</p>
+<p><strong>W2.</strong> <code>New-Item -ItemType Directory C:\test-logs</code> puis <code>1..3 | ForEach-Object { New-Item "C:\test-logs\log$_.txt" }</code>. La commande sans danger : <code>Get-ChildItem C:\test-logs | Remove-Item -WhatIf</code>. PowerShell affiche « WhatIf : … » pour chaque fichier, sans rien supprimer. Pour cibler les vieux fichiers, on ajoute un filtre : <code>Where-Object LastWriteTime -lt (Get-Date).AddDays(-30)</code>. En production, on vérifie avec <code>-WhatIf</code>, puis on le retire.</p>
+<p><strong>W3.</strong> <code>Test-NetConnection github.com -Port 443</code> : la ligne <code>TcpTestSucceeded : True</code> dit que le port répond. <code>Resolve-DnsName github.com</code> affiche l’adresse IP.</p>
+<p><strong>W4.</strong> <code>gpresult /r</code> affiche l’utilisateur, l’ordinateur et les GPO appliquées. Sur un PC personnel hors domaine, seules les stratégies locales existent : il n’y a pas de contrôleur de domaine pour envoyer des GPO.</p>
+<p><strong>W5.</strong> (a) Un compte ou tout le monde ? Compte verrouillé, désactivé ou mot de passe expiré ; sinon DNS, santé des DC (<code>dcdiag</code>), réplication (<code>repadmin /replsummary</code>), et l’heure (Kerberos refuse au-delà de 5 minutes d’écart). (b) <code>gpresult /r</code> ; bonne OU ; filtrage de sécurité ou WMI ; GPO plus prioritaire ; réplication ; <code>gpupdate /force</code>. (c) Par vagues (test, non critiques, critiques), un nœud de cluster à la fois, snapshot ou sauvegarde avant, vérification après, retour arrière prêt, fenêtre de maintenance validée.</p>
 </div>
 
 <footer>Programme de préparation aux entretiens, décembre 2026. <a href="Postes_DevOps_Production_Batch.docx" style="color:inherit">Télécharger la version Word</a> · <a href="../guide-docker/" style="color:inherit">Guide Docker</a></footer>
