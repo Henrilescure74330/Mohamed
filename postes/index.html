@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maîtriser les postes DevOps, CI/CD, production et batch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e6f4f9);--card:light-dark(#fff,#0c3242);--mute:light-dark(#3c5a66,#9fc1cd);--pink:#ff2e7e;--line:light-dark(#b9dbe6,#1d4b5c);--code:light-dark(#06222e,#021820);--codeink:#e6f4f9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:860px;margin:auto}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,48px);margin:0 0 10px}
+h2{font-size:26px;margin:44px 0 12px;display:flex;gap:12px;align-items:baseline}
+h2 .n{color:var(--pink)}
+h3{font-size:19px;margin:26px 0 8px}
+.lead{color:var(--mute);font-size:17px;max-width:62ch;margin:0}
+.poster{margin:24px 0 8px;background:#1a1a2e;color:#fff;border-radius:14px;padding:22px 14px;text-align:center;box-shadow:0 14px 34px -18px #06222e}
+.poster .t{font:700 clamp(24px,5vw,38px)/1 "Space Grotesk",sans-serif;color:gold;margin:0 0 16px}
+.duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;max-width:560px;margin:auto}
+.f{border-radius:10px;padding:14px 8px}.f b{display:block;font:700 22px "Space Grotesk",sans-serif}.f span{display:block;font-size:14px}
+.vs{font:700 22px "Space Grotesk",sans-serif}
+.cap{font-size:13px;color:var(--mute);text-align:center;margin:6px 0 0}
+.scroll{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0;padding:0;list-style:none}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);padding:8px 12px;border-radius:999px;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+.scroll a:hover,.scroll a:focus-visible{border-color:var(--pink);outline:none}
+
+ol{padding-left:1.4em}li{margin:6px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:16px 0}
+.box.warn{border-left:6px solid var(--pink)}
+.box h3{margin-top:0}
+code{font:14px "JetBrains Mono",Consolas,monospace;background:light-dark(#cfe7ef,#123d4e);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.cb{position:relative;margin:10px 0 14px}
+pre{margin:0;background:var(--code);color:var(--codeink);border-radius:10px;padding:14px 16px;padding-right:84px;overflow-x:auto;font:14px/1.5 "JetBrains Mono",Consolas,monospace}
+pre code{background:none;padding:0;color:inherit;overflow-wrap:normal}
+.copy{position:absolute;top:8px;right:8px;font:600 13px Inter,sans-serif;background:#ff2e7e;color:#fff;border:0;border-radius:6px;padding:0 12px;min-height:34px;cursor:pointer}
+.copy:focus-visible{outline:3px solid gold}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;margin:10px 0 16px;font-size:15px}
+th{background:var(--ink);color:var(--bg);text-align:left;padding:8px 12px;font-weight:600}
+td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{white-space:nowrap}
+.ok{font-weight:600}
+footer{color:var(--mute);font-size:13px;margin-top:40px}
+@media(max-width:600px){table{font-size:13px}td:first-child{white-space:normal}.f b{font-size:18px}.f span{font-size:12px}}
+.schema{margin:18px 0 22px;background:#fff;border-radius:14px;border:1px solid var(--line);padding:6px}.schema svg{display:block;width:100%;height:auto}figcaption{font-size:13px;color:#3c5a66;text-align:center;padding:4px 0 6px}td:first-child{white-space:normal}
+.qa details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 16px}.qa summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}.qa details p{margin:0 0 12px}
+
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0;padding:0 16px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}summary p{display:inline;margin:0}
+details p{margin:0 0 12px}
+blockquote{margin:12px 0;padding:10px 16px;border-left:4px solid var(--pink);background:var(--card);border-radius:0 10px 10px 0}
+.back{display:inline-block;margin:0 0 16px;color:var(--ink)}
+</style></head><body>
+<div class="band"><div class="wrap">
+<a class="back" href="../guide-docker/">← Retour au guide Docker</a>
+<h1>Maîtriser les postes DevOps, CI/CD, production et batch</h1>
+<p class="lead">Un programme pour bien comprendre 8 postes et réussir les entretiens <strong>sans faire de bullshit</strong> devant un tech ou un manager : ce que fait la personne chaque jour, les outils, les questions fréquentes avec une réponse « tech » et une réponse « manager », les pièges, des exercices (solutions à la fin) et un plan sur 6 semaines.</p>
+<nav class="top"><ul class="scroll"><li><a href="#regle">0. Règle d’or</a></li><li><a href="#comparatif">1. Les 8 postes</a></li><li><a href="#tpo">2. TPO</a></li><li><a href="#cicd">3. CI/CD</a></li><li><a href="#integration">4. Intégration</a></li><li><a href="#devops">5. DevOps</a></li><li><a href="#devsecops">6. DevSecOps</a></li><li><a href="#production">7. Production</a></li><li><a href="#batch">8. Batch / Control-M</a></li><li><a href="#resilience">9. Résilience</a></li><li><a href="#plan">10. Plan 6 semaines</a></li><li><a href="#solutions">Solutions</a></li></ul></nav>
+
+<h2 id="regle">0. La règle d’or : être honnête et concret</h2>
+<p>Un recruteur tech repère en 30 secondes quelqu’un qui récite. Ce qui trahit : des mots à la mode sans exemple, « on a fait » sans dire ce que <em>toi</em> tu as fait, des chiffres inventés, et le blanc quand il demande « et si ça casse ? ». Ce qui rassure : un exemple réel, même petit, une commande précise, et savoir dire où s’arrête ce que tu sais.</p>
+<h3 id="répondre-en-3-temps">Répondre en 3 temps</h3>
+<ol type="1">
+<li><strong>La définition simple</strong>, en une phrase, comme à un ami.</li>
+<li><strong>Un exemple concret</strong> que tu as vraiment fait (ton projet affiche, un lab, un exercice de ce guide).</li>
+<li><strong>La limite ou le compromis</strong> : quand ça ne marche pas, ce qu’il faut surveiller. C’est ce qui montre que tu as compris et pas seulement appris.</li>
+</ol>
+<div class="box">
+<p><strong>Exemple : « C’est quoi un conteneur ? »</strong></p>
+<ol type="1">
+<li>« C’est une appli emballée avec tout ce qu’il lui faut, qui tourne isolée mais partage le noyau Linux de la machine. »</li>
+<li>« J’ai mis mon site d’affiche dans une image nginx avec un Dockerfile, je l’ai lancée avec <code>docker run -d -p 8080:80</code>, et je l’ai poussée sur Docker Hub. »</li>
+<li>« La limite : si le conteneur est supprimé, ses données partent avec. Pour une base de données, il faut un volume. »</li>
+</ol>
+</div>
+<h3 id="dire-je-ne-sais-pas-sans-perdre-de-points">Dire « je ne sais pas » sans perdre de points</h3>
+<p>Ne jamais inventer. Le tech connaît la réponse, il vérifie justement si tu bluffes. Utilise cette phrase :</p>
+<blockquote>
+<p>« Je ne l’ai pas encore utilisé en entreprise. Ce que je sais, c’est que [ce que tu sais vraiment]. Pour le prendre en main, je commencerais par [doc officielle, un lab, demander à l’équipe]. »</p>
+</blockquote>
+<p>Exemple : « Je n’ai pas encore utilisé Control-M en production. Je sais qu’on y organise des jobs dans des folders, qu’ils s’enchaînent avec des conditions et se planifient avec des calendriers. J’ai simulé une chaîne avec cron et des codes retour, et je testerais le Control-M Workbench de BMC pour pratiquer. »</p>
+<h3 id="parler-de-ton-niveau-sans-mentir">Parler de ton niveau sans mentir</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Ce que tu as fait</th>
+<th>Ce que tu dis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Lu un article ou vu une vidéo</td>
+<td>« Je connais le principe »</td>
+</tr>
+<tr class="even">
+<td>Fait un tuto ou un exercice de ce guide</td>
+<td>« Je l’ai pratiqué en lab / en formation »</td>
+</tr>
+<tr class="odd">
+<td>Utilisé sur un vrai projet (même perso)</td>
+<td>« Je l’ai utilisé sur mon projet X, voici ce que j’ai fait »</td>
+</tr>
+<tr class="even">
+<td>Utilisé en entreprise, en production</td>
+<td>« Je l’ai utilisé en production » (seulement si c’est vrai)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="un-tech-et-un-manager-nécoutent-pas-la-même-chose">Un tech et un manager n’écoutent pas la même chose</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Le tech veut entendre</th>
+<th>Le manager veut entendre</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Comment</strong> ça marche : commandes, fichiers, causes</td>
+<td><strong>Pourquoi</strong> : impact pour les utilisateurs et le métier</td>
+</tr>
+<tr class="even">
+<td>Ce que tu fais quand ça casse, étape par étape</td>
+<td>Risque, délai, coût, qui prévenir</td>
+</tr>
+<tr class="odd">
+<td>Les compromis techniques (ex. rolling ou blue/green)</td>
+<td>Le respect des process : ticket, changement validé, documentation</td>
+</tr>
+<tr class="even">
+<td>« Je lis les logs, je reproduis, je corrige »</td>
+<td>« J’informe, je rétablis le service, j’évite que ça revienne »</td>
+</tr>
+</tbody>
+</table>
+<p>Dans ce guide, chaque question a une réponse <strong>🔧 Tech</strong> et une réponse <strong>👔 Manager</strong>.</p>
+<h3 id="ta-présentation-en-1-minute-la-structure">Ta présentation en 1 minute : la structure</h3>
+<ol type="1">
+<li><strong>Qui tu es</strong> en une phrase : métier + années + type d’environnement.</li>
+<li><strong>Deux résultats chiffrés</strong> que tu peux raconter en détail (avant / après).</li>
+<li><strong>Ce que tu apprends maintenant</strong>, dit honnêtement (« je me forme sur Docker et Kubernetes, en lab »).</li>
+<li><strong>Pourquoi ce poste</strong> : le lien entre ton passé et leur besoin.</li>
+</ol>
+<blockquote>
+<p>« Je travaille depuis [X] ans entre l’intégration, les mises en production et la production, dont [Y] ans en environnement réglementé. Dans mon dernier poste, j’ai [résultat 1 chiffré] et [résultat 2 chiffré]. Aujourd’hui je complète avec les conteneurs et Kubernetes, que je pratique en lab. Ce qui m’intéresse ici, c’est [leur besoin], parce que c’est exactement ce que j’ai fait avec [ton outil]. »</p>
+</blockquote>
+<p>Ce qui marche : du concret, ton vrai niveau, un lien clair avec le poste. Ce qui ne marche pas : « je maîtrise Docker, Kubernetes, Terraform, Ansible et AWS ».</p>
+<h3 id="tes-chiffres-sois-prêt-à-les-démonter-toi-même">Tes chiffres : sois prêt à les démonter toi-même</h3>
+<p>Un chiffre sur un CV (« de 3 jours à 3 heures », « 100 % des MEP sans erreur ») est la <strong>première chose qu’un tech va creuser</strong>. Pour chaque chiffre, prépare :</p>
+<ul>
+<li><strong>Avant</strong> : qu’est-ce qui se faisait à la main, par qui, combien de temps ?</li>
+<li><strong>Ce que tu as fait</strong> exactement : quel outil, quel script, quelle étape supprimée ?</li>
+<li><strong>Après</strong> : comment on l’a mesuré ?</li>
+<li><strong>La limite</strong> : ce qui restait manuel, ce qui a été difficile.</li>
+</ul>
+<p>Et garde <strong>les mêmes chiffres partout</strong> : CV, LinkedIn, entretien. Une taille d’équipe ou une durée différente d’un document à l’autre se remarque.</p>
+<h3 id="questions-à-poser-à-la-fin-de-lentretien">Questions à poser à la fin de l’entretien</h3>
+<ul>
+<li>« À quoi ressemble une journée type dans l’équipe ? »</li>
+<li>« Quels outils utilisez-vous pour la CI/CD, la supervision, l’ordonnancement ? »</li>
+<li>« Y a-t-il des astreintes ? Comment sont-elles organisées ? »</li>
+<li>« Comment se passe l’intégration d’un nouveau : binôme, documentation ? »</li>
+<li>« Quel serait mon premier objectif à 3 mois ? »</li>
+</ul>
+<h2 id="comparatif">1. Les 8 postes d’un coup d’œil</h2>
+<p>Image simple : une <strong>usine qui fabrique et livre des colis</strong> (les logiciels).</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Poste</th>
+<th>Dans l’usine</th>
+<th>Mission</th>
+<th>Outils typiques</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>TPO (Technical Product Owner)</td>
+<td>Le chef de produit qui décide quoi fabriquer en premier</td>
+<td>Tenir le backlog d’un produit technique, écrire les besoins, prioriser</td>
+<td>Jira, Confluence, Scrum, un peu d’API et d’archi</td>
+</tr>
+<tr class="even">
+<td>CI/CD engineer</td>
+<td>Celui qui construit le tapis roulant</td>
+<td>Automatiser build, tests et déploiement</td>
+<td>GitLab CI, Jenkins, GitHub Actions, Nexus, SonarQube, Docker</td>
+</tr>
+<tr class="odd">
+<td>Integration engineer</td>
+<td>Celui qui assemble les pièces et vérifie qu’elles s’emboîtent</td>
+<td>Installer et faire fonctionner les applis ensemble sur les environnements, préparer les mises en production</td>
+<td>Linux, shell, SQL, serveurs d’appli, API, MQ, ordonnanceur</td>
+</tr>
+<tr class="even">
+<td>DevOps engineer</td>
+<td>Celui qui modernise toute l’usine</td>
+<td>Automatiser l’infra et la livraison, du code à la prod</td>
+<td>Git, Docker, Kubernetes, Terraform, Ansible, cloud, CI/CD</td>
+</tr>
+<tr class="odd">
+<td>DevSecOps engineer</td>
+<td>Le contrôleur sécurité posté sur le tapis</td>
+<td>Mettre des contrôles de sécurité automatiques dans le pipeline</td>
+<td>SonarQube, Trivy, gitleaks, OWASP ZAP, Vault</td>
+</tr>
+<tr class="even">
+<td>IT Production / Operations</td>
+<td>Le chef d’atelier qui garde les machines en marche</td>
+<td>Faire tourner la prod : supervision, incidents, changements</td>
+<td>Linux, Zabbix / Centreon, Grafana, ServiceNow, ITIL</td>
+</tr>
+<tr class="odd">
+<td>Ingénieur IT Résilience</td>
+<td>Celui qui prépare l’usine de secours et l’entraînement incendie</td>
+<td>S’assurer qu’on peut redémarrer après une panne grave : PCA / PRA, sauvegardes, tests de bascule</td>
+<td>RTO / RPO, sauvegardes, réplication, site de secours, CMDB, ITIL, ISO 22301</td>
+</tr>
+<tr class="even">
+<td>Batch operations</td>
+<td>L’équipe de nuit qui lance les grosses commandes dans le bon ordre</td>
+<td>Piloter les traitements planifiés (jobs), relancer et escalader</td>
+<td>Control-M, Autosys, $Universe, VTOM, cron, shell</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ce-qui-les-relie">Ce qui les relie</h3>
+<ul>
+<li><strong>Build</strong> (construire) : TPO, CI/CD, DevOps, DevSecOps.</li>
+<li><strong>Run</strong> (faire tourner) : IT Production, Batch operations, Résilience.</li>
+<li><strong>Entre les deux</strong> : Integration engineer, qui fait passer une version du build au run.</li>
+<li><strong>Les bases communes</strong> (à travailler en premier) : Linux, shell, Git, logs, réseau de base, et savoir expliquer simplement.</li>
+</ul>
+<h3 id="les-bases-communes-à-connaître-par-cœur">Les bases communes à connaître par cœur</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Besoin</th>
+<th>Commandes Linux</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Où suis-je, quoi dans le dossier</td>
+<td><code>pwd</code> · <code>ls -l</code> · <code>cd</code></td>
+</tr>
+<tr class="even">
+<td>Lire un fichier ou un log</td>
+<td><code>cat</code> · <code>less</code> · <code>tail -f fichier.log</code> · <code>head -n 50</code></td>
+</tr>
+<tr class="odd">
+<td>Chercher</td>
+<td><code>grep -i error app.log</code> · <code>grep -c ERROR app.log</code> · <code>find / -name "*.log"</code></td>
+</tr>
+<tr class="even">
+<td>Disque et mémoire</td>
+<td><code>df -h</code> · <code>du -sh *</code> · <code>free -m</code></td>
+</tr>
+<tr class="odd">
+<td>Processus</td>
+<td><code>ps aux \| grep java</code> · <code>top</code> · <code>kill PID</code></td>
+</tr>
+<tr class="even">
+<td>Services</td>
+<td><code>systemctl status nginx</code> · <code>systemctl restart nginx</code> · <code>journalctl -u nginx -n 100</code></td>
+</tr>
+<tr class="odd">
+<td>Réseau</td>
+<td><code>ping</code> · <code>curl -I http://localhost:8080</code> · <code>ss -tulpn</code> (ports ouverts)</td>
+</tr>
+<tr class="even">
+<td>Droits</td>
+<td><code>chmod +x script.sh</code> · <code>chown</code> · <code>sudo</code></td>
+</tr>
+<tr class="odd">
+<td>Code retour</td>
+<td><code>echo $?</code> : <code>0</code> = OK, autre chose = erreur</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tpo">2. TPO : Technical Product Owner</h2>
+<h3 id="au-quotidien">Au quotidien</h3>
+<p><strong>Analogie</strong> : le chef de chantier qui ne pose pas les briques mais décide dans quel ordre on construit, et vérifie que la maison correspond à ce que le client a demandé.</p>
+<p>Le TPO est un Product Owner sur un produit <strong>technique</strong> : une plateforme CI/CD, une API, un outil interne pour les développeurs. Il ne code pas forcément, mais il doit comprendre assez la technique pour discuter avec les devs et faire des choix.</p>
+<ul>
+<li>Tenir le <strong>backlog</strong> (la liste priorisée de ce qu’il faut faire).</li>
+<li>Écrire des <strong>user stories</strong> avec des <strong>critères d’acceptation</strong> clairs.</li>
+<li>Animer ou participer aux rituels Scrum : refinement, sprint planning, review.</li>
+<li>Arbitrer entre les demandes : nouvelles fonctions, dette technique, sécurité, incidents.</li>
+<li>Accepter ou refuser ce qui est livré, selon la <strong>Definition of Done</strong>.</li>
+</ul>
+<h3 id="vocabulaire-à-maîtriser">Vocabulaire à maîtriser</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mot</th>
+<th>En simple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Backlog</td>
+<td>La liste ordonnée de tout ce qui reste à faire</td>
+</tr>
+<tr class="even">
+<td>User story</td>
+<td>« En tant que [qui], je veux [quoi] afin de [pourquoi] »</td>
+</tr>
+<tr class="odd">
+<td>Critères d’acceptation</td>
+<td>Les conditions vérifiables pour dire « c’est fini »</td>
+</tr>
+<tr class="even">
+<td>Definition of Done (DoD)</td>
+<td>La règle commune : code relu, testé, documenté, déployé en recette…</td>
+</tr>
+<tr class="odd">
+<td>Sprint</td>
+<td>Une période fixe (souvent 2 semaines) pour livrer un lot</td>
+</tr>
+<tr class="even">
+<td>Refinement</td>
+<td>Réunion pour clarifier et découper les stories avant le sprint</td>
+</tr>
+<tr class="odd">
+<td>Dette technique</td>
+<td>Ce qu’on a fait vite et qu’il faudra reprendre, sinon ça coûte plus tard</td>
+</tr>
+<tr class="even">
+<td>MVP</td>
+<td>La plus petite version utile qu’on peut livrer pour apprendre</td>
+</tr>
+<tr class="odd">
+<td>MoSCoW</td>
+<td>Prioriser en Must, Should, Could, Won’t</td>
+</tr>
+</tbody>
+</table>
+<div class="box">
+<p><strong>Exemple de user story technique</strong></p>
+<p><em>En tant que développeur, je veux que le pipeline scanne mon image Docker afin de ne pas livrer de faille critique en production.</em></p>
+<p>Critères d’acceptation :</p>
+<ul>
+<li>Le scan Trivy tourne à chaque merge request.</li>
+<li>Le pipeline échoue si une faille CRITICAL est trouvée.</li>
+<li>Le rapport est téléchargeable depuis le pipeline.</li>
+</ul>
+</div>
+<h3 id="questions-dentretien">Questions d’entretien</h3>
+<details><summary><strong>Quelle est la différence entre un PO et un TPO ?</strong></summary><p>🔧 Tech : le TPO travaille sur un produit dont les utilisateurs sont
+souvent des techniques (devs, ops). Il doit comprendre l’archi, les API,
+les contraintes de la CI/CD pour écrire des stories réalistes et parler
+d’égal à égal avec l’équipe.</p>
+<p>👔 Manager : le PO porte la valeur métier ; le TPO porte la valeur
+d’un produit technique. Les deux priorisent et disent non quand il faut,
+mais le TPO traduit aussi les besoins métier en exigences
+techniques.</p></details>
+<details><summary><strong>Comment priorises-tu ton backlog ?</strong></summary><p>🔧 Tech : je regarde la valeur, l’effort estimé par l’équipe, le
+risque et les dépendances. Je garde une part de chaque sprint pour la
+dette technique et la sécurité, sinon elles ne passent jamais.</p>
+<p>👔 Manager : j’aligne sur les objectifs du produit, je rends les
+choix visibles (MoSCoW ou valeur/effort), et j’explique aux demandeurs
+pourquoi leur sujet passe avant ou après.</p></details>
+<details><summary><strong>Un client veut une fonction urgente en plein sprint. Que fais-tu
+?</strong></summary><p>🔧 Tech : j’évalue avec l’équipe la taille et l’impact. Si c’est
+vraiment urgent, on retire quelque chose de taille équivalente du
+sprint, on ne l’ajoute pas en plus.</p>
+<p>👔 Manager : je clarifie l’urgence réelle (quel impact si on attend 2
+semaines ?), je protège l’équipe des interruptions, et je communique le
+compromis au client.</p></details>
+<div class="warn box">
+<p><strong>Piège</strong> : dire « le PO est le chef de l’équipe ». Non : il décide du <strong>quoi</strong> et du <strong>pourquoi</strong>, l’équipe décide du <strong>comment</strong>.</p>
+</div>
+<h3 id="exercices">Exercices</h3>
+<ul>
+<li><strong>T1.</strong> Écris 3 user stories avec critères d’acceptation pour ton projet affiche (exemple : ajouter une page de résultats du duel).</li>
+<li><strong>T2.</strong> Classe ces 5 demandes avec MoSCoW et justifie : mettre le site en HTTPS ; changer la couleur du titre ; scanner l’image Docker ; ajouter une page « contact » ; corriger une faute d’orthographe sur la page d’accueil.</li>
+</ul>
+<h2 id="cicd">3. CI/CD engineer</h2>
+<h3 id="au-quotidien-1">Au quotidien</h3>
+<p><strong>Analogie</strong> : il construit et entretient le <strong>tapis roulant</strong> de l’usine. Chaque pièce posée (un <code>git push</code>) est automatiquement vérifiée, assemblée, testée, emballée, puis livrée.</p>
+<ul>
+<li>Écrire et maintenir les <strong>pipelines</strong> (<code>.gitlab-ci.yml</code>, <code>Jenkinsfile</code>, workflows GitHub Actions).</li>
+<li>Gérer les <strong>runners</strong> (les machines qui exécutent les jobs).</li>
+<li>Stocker les <strong>artefacts</strong> et images (Nexus, Artifactory, registry Docker).</li>
+<li>Mettre des <strong>quality gates</strong> : tests, couverture, SonarQube, scans.</li>
+<li>Aider les devs quand leur pipeline est rouge.</li>
+<li>Rendre les pipelines plus rapides (cache, jobs en parallèle).</li>
+</ul>
+<h3 id="le-pipeline-type">Le pipeline type</h3>
+<p><strong>build</strong> (compiler, construire l’image) → <strong>test</strong> (tests unitaires, qualité) → <strong>package</strong> (taguer et pousser l’image) → <strong>deploy</strong> (recette, puis prod).</p>
+<div class="box">
+<p><strong>Un <code>.gitlab-ci.yml</code> simple pour ton affiche</strong> (Momo te montrera GitLab CI en détail)</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stages</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">build</span><span class="kw">,</span><span class="at"> test</span><span class="kw">,</span><span class="at"> deploy</span><span class="kw">]</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">build</span><span class="kw">:</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">stage</span><span class="kw">:</span><span class="at"> build</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">image</span><span class="kw">:</span><span class="at"> docker:27</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">services</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">docker:27-dind</span><span class="kw">]</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">script</span><span class="kw">:</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> docker build -t $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA .</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> docker push $CI_REGISTRY_IMAGE:$CI_COMMIT_SHORT_SHA</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">test</span><span class="kw">:</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">stage</span><span class="kw">:</span><span class="at"> test</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">image</span><span class="kw">:</span><span class="at"> alpine:3.20</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">script</span><span class="kw">:</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> grep -q &quot;LE GRAND DUEL&quot; index.html</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">deploy</span><span class="kw">:</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">stage</span><span class="kw">:</span><span class="at"> deploy</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">script</span><span class="kw">:</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> echo &quot;Déploiement de $CI_COMMIT_SHORT_SHA&quot;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">when</span><span class="kw">:</span><span class="at"> manual</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">only</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">main</span><span class="kw">]</span></span></code></pre></div>
+<p>Ce qu’il faut savoir expliquer : les <strong>stages</strong> s’exécutent dans l’ordre, les jobs d’un même stage en parallèle ; les variables <code>$CI_...</code> sont fournies par GitLab ; <code>when: manual</code> = Continuous <strong>Delivery</strong> (un humain appuie sur le bouton).</p>
+</div>
+<h3 id="vocabulaire-à-maîtriser-1">Vocabulaire à maîtriser</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mot</th>
+<th>En simple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Artefact</td>
+<td>Le résultat d’un build qu’on garde (image, .jar, .zip)</td>
+</tr>
+<tr class="even">
+<td>Runner / agent</td>
+<td>La machine qui exécute les jobs du pipeline</td>
+</tr>
+<tr class="odd">
+<td>Quality gate</td>
+<td>Une barrière : si la qualité est trop basse, le pipeline s’arrête</td>
+</tr>
+<tr class="even">
+<td>Versioning SemVer</td>
+<td><code>MAJEUR.MINEUR.CORRECTIF</code>, ex. <code>2.3.1</code></td>
+</tr>
+<tr class="odd">
+<td>Rolling update</td>
+<td>Remplacer les instances une par une</td>
+</tr>
+<tr class="even">
+<td>Blue/Green</td>
+<td>Deux environnements identiques ; on bascule tout d’un coup, retour arrière immédiat</td>
+</tr>
+<tr class="odd">
+<td>Canary</td>
+<td>On envoie d’abord 5 % des utilisateurs sur la nouvelle version</td>
+</tr>
+<tr class="even">
+<td>Rollback</td>
+<td>Revenir à la version précédente</td>
+</tr>
+<tr class="odd">
+<td>GitOps</td>
+<td>Git est la source de vérité de ce qui tourne ; un outil (Argo CD) synchronise (vu avec Momo)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="questions-dentretien-1">Questions d’entretien</h3>
+<details><summary><strong>Un pipeline est rouge, comment tu fais ?</strong></summary><p>🔧 Tech : j’ouvre le job en échec et je lis le log depuis la première
+erreur, pas la dernière ligne. Je regarde ce qui a changé (le commit,
+une dépendance, l’image de base). Je reproduis en local avec la même
+image Docker, je corrige, je repousse. Si c’est un test instable («
+flaky »), je le signale au lieu de relancer en boucle.</p>
+<p>👔 Manager : je débloque l’équipe vite, je préviens si une livraison
+est retardée, et je corrige la cause pour que ça ne revienne pas.</p></details>
+<details><summary><strong>Comment rendre un pipeline plus rapide ?</strong></summary><p>🔧 Tech : cache des dépendances (<code>cache:</code> dans GitLab),
+jobs en parallèle, ne lancer que ce qui est concerné
+(<code>rules: changes:</code>), images de base légères, et un ordre
+intelligent des couches Docker.</p>
+<p>👔 Manager : un pipeline de 30 minutes au lieu de 5, c’est des devs
+qui attendent plusieurs fois par jour. Le gagner, c’est du temps et des
+livraisons plus fréquentes.</p></details>
+<details><summary><strong>Comment gères-tu les secrets dans un pipeline ?</strong></summary><p>🔧 Tech : jamais dans le code. Variables CI/CD
+<strong>masquées</strong> et <strong>protégées</strong> (seulement sur
+les branches protégées), ou un coffre comme Vault. Et un scan gitleaks
+pour vérifier qu’aucun secret n’a été commité.</p>
+<p>👔 Manager : un mot de passe dans Git, c’est une fuite potentielle
+pour toujours, même après suppression. On le prévient par des règles et
+des outils automatiques.</p></details>
+<details><summary><strong>Continuous Delivery ou Continuous Deployment ?</strong></summary><p>🔧 Tech : Delivery, chaque version est prête à partir et un humain
+déclenche la prod (<code>when: manual</code>). Deployment, tout part en
+prod automatiquement si les tests passent.</p>
+<p>👔 Manager : le Deployment demande beaucoup de confiance dans les
+tests et la supervision ; beaucoup d’entreprises restent en Delivery
+pour garder une validation.</p></details>
+<div class="warn box">
+<p><strong>Piège</strong> : dire « je maîtrise Jenkins » parce qu’on l’a installé une fois. Dis plutôt : « Je connais le principe d’un Jenkinsfile avec des stages ; j’ai pratiqué surtout GitLab CI. »</p>
+</div>
+<h3 id="exercices-1">Exercices</h3>
+<ul>
+<li><strong>C1.</strong> Dessine sur papier le pipeline de ton affiche : 4 étapes, ce qui entre et ce qui sort de chacune.</li>
+<li><strong>C2.</strong> Crée un dépôt sur GitHub avec ton affiche et ajoute un workflow GitHub Actions qui construit l’image Docker à chaque push (solution à la fin).</li>
+<li><strong>C3.</strong> Explique à voix haute, en 30 secondes, la différence entre rolling, blue/green et canary.</li>
+</ul>
+<h2 id="integration">4. Integration engineer</h2>
+<h3 id="au-quotidien-2">Au quotidien</h3>
+<p><strong>Analogie</strong> : il reçoit les pièces de plusieurs fournisseurs (les applis, les versions) et vérifie qu’elles <strong>s’emboîtent</strong> sur une vraie chaîne de montage avant de les envoyer en production.</p>
+<p>En France, le titre recouvre souvent deux métiers. Demande toujours lequel en entretien :</p>
+<ol type="1">
+<li><strong>Intégrateur d’applications / d’exploitation</strong> (le plus courant) : installer les nouvelles versions sur les environnements (dev, recette, préprod), vérifier qu’elles démarrent et dialoguent avec les autres applis, préparer et exécuter les <strong>mises en production (MEP)</strong>, écrire les procédures, créer les jobs dans l’ordonnanceur.</li>
+<li><strong>Ingénieur d’intégration de systèmes / middleware</strong> : faire communiquer des applis entre elles par API, files de messages (MQ, Kafka), transferts de fichiers (SFTP, CFT), ETL.</li>
+</ol>
+<h3 id="ce-quon-attend-de-toi">Ce qu’on attend de toi</h3>
+<ul>
+<li>Être solide en <strong>Linux et shell</strong> : installer, configurer, lire des logs, écrire un script.</li>
+<li>Comprendre les <strong>environnements</strong> : dev → recette (tests métier) → préprod (copie de la prod) → prod.</li>
+<li>Savoir tester une API : <code>curl</code>, Postman, lire du <strong>JSON</strong> et du <strong>XML</strong>.</li>
+<li>Un peu de <strong>SQL</strong> : <code>SELECT</code>, <code>WHERE</code>, <code>COUNT</code>, <code>JOIN</code> pour vérifier des données.</li>
+<li>Être rigoureux : une MEP suit une <strong>procédure</strong> et a toujours un <strong>plan de retour arrière</strong>.</li>
+</ul>
+<h3 id="vocabulaire-à-maîtriser-2">Vocabulaire à maîtriser</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mot</th>
+<th>En simple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>MEP</td>
+<td>Mise en production : le moment où la nouvelle version arrive en prod</td>
+</tr>
+<tr class="even">
+<td>Recette</td>
+<td>Les tests de la version par le métier avant la prod</td>
+</tr>
+<tr class="odd">
+<td>Livrable / package</td>
+<td>Ce que les devs fournissent : image, .war, scripts SQL, notice</td>
+</tr>
+<tr class="even">
+<td>DEX / dossier d’exploitation</td>
+<td>Le mode d’emploi de l’appli pour l’équipe de prod</td>
+</tr>
+<tr class="odd">
+<td>Fiche de MEP / runbook</td>
+<td>La liste des étapes de la MEP, avec vérifications et retour arrière</td>
+</tr>
+<tr class="even">
+<td>API REST</td>
+<td>Une appli qui répond à des requêtes HTTP (GET, POST…) en JSON</td>
+</tr>
+<tr class="odd">
+<td>Middleware</td>
+<td>Le « tuyau » entre applis : MQ, Kafka, ESB, serveur d’appli (Tomcat, WebSphere)</td>
+</tr>
+<tr class="even">
+<td>Flux</td>
+<td>Un échange de données entre deux applis (fichier, message, API)</td>
+</tr>
+</tbody>
+</table>
+<div class="box">
+<p><strong>Tester une API comme un intégrateur</strong></p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Est-ce que le service répond ? (-I = seulement les en-têtes)</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-I</span> http://localhost:8080</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Appeler une API publique et lire le JSON</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> https://api.github.com/repos/docker/compose <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 20</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Code HTTP seul : 200 = OK, 404 = introuvable, 500 = erreur serveur</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-s</span> <span class="at">-o</span> /dev/null <span class="at">-w</span> <span class="st">&quot;%{http_code}\n&quot;</span> http://localhost:8080</span></code></pre></div>
+</div>
+<h3 id="questions-dentretien-2">Questions d’entretien</h3>
+<details><summary><strong>Comment prépares-tu une mise en production ?</strong></summary><p>🔧 Tech : je relis la fiche de MEP, je vérifie que la version est la
+même que celle validée en recette, je fais une sauvegarde (base,
+configuration), j’applique les étapes dans l’ordre, je teste (le service
+démarre, les logs sont propres, une requête de test répond 200), et j’ai
+un plan de retour arrière testé.</p>
+<p>👔 Manager : la MEP a un changement validé, un créneau, des personnes
+prévenues, des critères clairs de succès, et un point de décision « on
+continue ou on revient en arrière ».</p></details>
+<details><summary><strong>La version marche en recette mais pas en prod. Pourquoi
+?</strong></summary><p>🔧 Tech : souvent une différence d’environnement : configuration ou
+variable différente, droits, certificat, URL d’une autre appli, version
+de Java, pare-feu, volume de données. Je compare la config des deux
+environnements et je lis les logs au démarrage.</p>
+<p>👔 Manager : c’est pour ça qu’on garde une préprod la plus proche
+possible de la prod, et qu’on livre des conteneurs : même image
+partout.</p></details>
+<details><summary><strong>Une appli A n’arrive pas à appeler une appli B. Que vérifies-tu
+?</strong></summary><p>🔧 Tech : dans l’ordre, du bas vers le haut : le nom se résout
+(<code>nslookup</code>), le port est joignable
+(<code>nc -zv hote 443</code> ou <code>curl -v</code>), le certificat
+est valide, l’authentification (token, mot de passe), puis le contenu de
+la requête. Je lis les logs des deux côtés.</p>
+<p>👔 Manager : j’identifie vite de quel côté est le problème pour
+mobiliser la bonne équipe.</p></details>
+<div class="warn box">
+<p><strong>Piège</strong> : oublier le retour arrière. Une MEP sans plan de rollback, c’est la question qui fait échouer un entretien d’intégrateur.</p>
+</div>
+<h3 id="exercices-2">Exercices</h3>
+<ul>
+<li><strong>I1.</strong> Écris une fiche de MEP pour passer ton affiche de la version v1 à v2 (avant, pendant, vérification, retour arrière).</li>
+<li><strong>I2.</strong> Avec <code>curl</code>, affiche uniquement le code HTTP de <code>http://localhost:8080</code> quand l’affiche tourne, puis quand elle est arrêtée. Qu’est-ce qui change ?</li>
+</ul>
+<h2 id="devops">5. DevOps engineer</h2>
+<h3 id="au-quotidien-3">Au quotidien</h3>
+<p><strong>Analogie</strong> : il ne garde pas seulement la chaîne qui tourne, il la <strong>reconstruit pour qu’elle s’automatise</strong> : des machines qui se configurent seules, des déploiements sans intervention à la main.</p>
+<ul>
+<li><strong>Infrastructure as Code (IaC)</strong> : décrire les serveurs et le réseau dans des fichiers (Terraform), et leur configuration (Ansible).</li>
+<li><strong>Conteneurs et orchestration</strong> : Docker, Kubernetes, Helm (voir ton guide Docker, parties 7 et 10).</li>
+<li><strong>CI/CD</strong> : pipelines (partie 3 de ce guide).</li>
+<li><strong>Cloud</strong> : AWS, Azure ou GCP (GKE pour Kubernetes chez Google).</li>
+<li><strong>Observabilité</strong> : métriques (Prometheus), tableaux de bord (Grafana), logs (ELK, Loki), alertes.</li>
+</ul>
+<h3 id="ansible-ce-qui-manquait-au-guide">Ansible : ce qui manquait au guide</h3>
+<p>Ansible configure des serveurs <strong>à distance par SSH</strong>, sans rien installer dessus. On décrit l’état voulu (« nginx est installé et démarré »), Ansible fait ce qu’il faut. Si c’est déjà bon, il ne touche à rien : c’est l’<strong>idempotence</strong>.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mot</th>
+<th>En simple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inventaire</td>
+<td>La liste des serveurs, rangés en groupes (<code>[web]</code>, <code>[db]</code>)</td>
+</tr>
+<tr class="even">
+<td>Module</td>
+<td>Une action toute prête : <code>apt</code>, <code>copy</code>, <code>service</code>, <code>user</code>, <code>template</code></td>
+</tr>
+<tr class="odd">
+<td>Tâche</td>
+<td>Un appel de module avec ses paramètres</td>
+</tr>
+<tr class="even">
+<td>Playbook</td>
+<td>Un fichier YAML avec des tâches pour un groupe de serveurs</td>
+</tr>
+<tr class="odd">
+<td>Rôle</td>
+<td>Un playbook rangé en dossiers pour être réutilisé</td>
+</tr>
+<tr class="even">
+<td>Ansible Vault</td>
+<td>Chiffre les mots de passe dans les fichiers</td>
+</tr>
+</tbody>
+</table>
+<div class="box">
+<p><strong>Ton premier playbook (dans Ubuntu WSL)</strong></p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt update <span class="kw">&amp;&amp;</span> <span class="fu">sudo</span> apt install <span class="at">-y</span> ansible</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/projets/ansible <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> ~/projets/ansible</span></code></pre></div>
+<p>Fichier <code>inventory.ini</code> :</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode ini"><code class="sourceCode ini"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[local]</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="dt">localhost ansible_connection</span><span class="ot">=</span><span class="st">local</span></span></code></pre></div>
+<p>Fichier <code>site.yml</code> :</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> Installer nginx</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">hosts</span><span class="kw">:</span><span class="at"> local</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">become</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">tasks</span><span class="kw">:</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> nginx est installé</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.apt</span><span class="kw">:</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">name</span><span class="kw">:</span><span class="at"> nginx</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">state</span><span class="kw">:</span><span class="at"> present</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">update_cache</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> la page d&#39;accueil est en place</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.copy</span><span class="kw">:</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">content</span><span class="kw">:</span><span class="at"> </span><span class="st">&quot;&lt;h1&gt;Déployé par Ansible&lt;/h1&gt;&quot;</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">dest</span><span class="kw">:</span><span class="at"> /var/www/html/index.html</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ansible</span> all <span class="at">-i</span> inventory.ini <span class="at">-m</span> ping</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ansible-playbook</span> <span class="at">-i</span> inventory.ini site.yml <span class="at">--ask-become-pass</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Relance : les tâches passent en &quot;ok&quot; et plus en &quot;changed&quot; = idempotence</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="ex">ansible-playbook</span> <span class="at">-i</span> inventory.ini site.yml <span class="at">--ask-become-pass</span></span></code></pre></div>
+<p>Attention : nginx dans WSL utilise le port 80. Arrête-le ensuite avec <code>sudo service nginx stop</code> pour ne pas gêner tes conteneurs.</p>
+</div>
+<h3 id="terraform-ou-ansible">Terraform ou Ansible ?</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Terraform</th>
+<th>Ansible</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Crée</strong> l’infrastructure : VM, réseau, cluster, base cloud</td>
+<td><strong>Configure</strong> ce qu’il y a dedans : paquets, fichiers, services</td>
+</tr>
+<tr class="even">
+<td>Garde un <strong>state</strong> (fichier d’état) de ce qui existe</td>
+<td>Pas d’état, il vérifie à chaque passage</td>
+</tr>
+<tr class="odd">
+<td><code>terraform init</code> · <code>plan</code> · <code>apply</code> · <code>destroy</code></td>
+<td><code>ansible-playbook</code></td>
+</tr>
+</tbody>
+</table>
+<p>Phrase à retenir : « Terraform construit la maison, Ansible la meuble. » On peut faire un peu des deux avec chacun, mais c’est leur usage principal.</p>
+<h3 id="questions-dentretien-3">Questions d’entretien</h3>
+<details><summary><strong>C’est quoi l’Infrastructure as Code ?</strong></summary><p>🔧 Tech : décrire l’infra dans des fichiers versionnés dans Git, pour
+la recréer à l’identique avec une commande. Exemple : un playbook
+Ansible qui installe nginx ; je le relance, il ne change rien car c’est
+déjà bon.</p>
+<p>👔 Manager : moins d’erreurs manuelles, des environnements
+identiques, une trace de chaque changement dans Git, et on peut
+reconstruire après un incident.</p></details>
+<details><summary><strong>C’est quoi l’idempotence ?</strong></summary><p>🔧 Tech : lancer la même chose une ou dix fois donne le même
+résultat. <code>apt: state=present</code> n’installe le paquet que s’il
+manque. À l’inverse, un script avec
+<code>echo ligne &gt;&gt; fichier</code> ajoute une ligne à chaque fois
+: il n’est pas idempotent.</p>
+<p>👔 Manager : on peut relancer sans crainte, ce qui rend
+l’automatisation sûre.</p></details>
+<details><summary><strong>Une appli est lente en prod, comment tu enquêtes ?</strong></summary><p>🔧 Tech : je regarde d’abord les métriques (CPU, mémoire, disque,
+temps de réponse dans Grafana) pour savoir <strong>depuis
+quand</strong>. Puis ce qui a changé à ce moment (déploiement, pic de
+trafic). Puis les logs et les ressources (<code>kubectl top pods</code>,
+<code>df -h</code>, la base de données).</p>
+<p>👔 Manager : je mesure l’impact utilisateurs, je communique, je
+rétablis d’abord (rollback, plus de pods), et je cherche la cause
+ensuite.</p></details>
+<div class="warn box">
+<p><strong>Piège</strong> : réciter « DevOps, c’est la culture, l’automatisation, la mesure et le partage » sans exemple. Ajoute toujours ce que <em>toi</em> tu as automatisé, même petit.</p>
+</div>
+<h3 id="exercices-3">Exercices</h3>
+<ul>
+<li><strong>O1.</strong> Fais tourner le playbook ci-dessus, deux fois. Note les compteurs <code>changed</code> et <code>ok</code> des deux passages.</li>
+<li><strong>O2.</strong> Ajoute une tâche qui démarre nginx avec le module <code>ansible.builtin.service</code> (solution à la fin).</li>
+<li><strong>O3.</strong> Explique à voix haute la différence entre Terraform et Ansible avec la phrase de la maison.</li>
+</ul>
+<h2 id="devsecops">6. DevSecOps engineer</h2>
+<h3 id="au-quotidien-4">Au quotidien</h3>
+<p><strong>Analogie</strong> : avant, la sécurité était un contrôle unique à la sortie de l’usine, trop tard et trop cher. Le DevSecOps installe des <strong>portiques de contrôle tout le long du tapis roulant</strong>. C’est le « <strong>shift left</strong> » : on déplace la sécurité vers le début.</p>
+<ul>
+<li>Ajouter des <strong>scans automatiques</strong> dans le pipeline.</li>
+<li>Gérer les <strong>secrets</strong> (mots de passe, tokens, clés).</li>
+<li>Trier les vulnérabilités : vraies urgences ou faux positifs.</li>
+<li>Aider les devs à corriger, sans bloquer tout le monde.</li>
+<li>Durcir les images et Kubernetes : utilisateur non-root, droits minimum.</li>
+</ul>
+<h3 id="les-familles-de-scans">Les familles de scans</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scan</th>
+<th>Il cherche</th>
+<th>Quand</th>
+<th>Outils</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Secrets</strong></td>
+<td>Mots de passe et clés oubliés dans le code</td>
+<td>À chaque commit</td>
+<td>gitleaks, GitLab Secret Detection</td>
+</tr>
+<tr class="even">
+<td><strong>SAST</strong> (statique)</td>
+<td>Failles dans le code source, sans l’exécuter</td>
+<td>À chaque merge request</td>
+<td>SonarQube, Semgrep</td>
+</tr>
+<tr class="odd">
+<td><strong>SCA</strong> (dépendances)</td>
+<td>Bibliothèques avec des failles connues (CVE)</td>
+<td>À chaque build</td>
+<td>Dependabot, Snyk, OWASP Dependency-Check</td>
+</tr>
+<tr class="even">
+<td><strong>Scan d’image</strong></td>
+<td>Failles dans l’image Docker (système et paquets)</td>
+<td>Après le build</td>
+<td>Trivy, Grype</td>
+</tr>
+<tr class="odd">
+<td><strong>IaC</strong></td>
+<td>Mauvaises configs Terraform, Kubernetes</td>
+<td>Avant l’apply</td>
+<td>Checkov, <code>trivy config</code></td>
+</tr>
+<tr class="even">
+<td><strong>DAST</strong> (dynamique)</td>
+<td>Failles en attaquant l’appli qui tourne</td>
+<td>En recette</td>
+<td>OWASP ZAP</td>
+</tr>
+</tbody>
+</table>
+<h3 id="vocabulaire-à-maîtriser-3">Vocabulaire à maîtriser</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mot</th>
+<th>En simple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CVE</td>
+<td>Le numéro d’identité d’une faille connue, ex. <code>CVE-2021-44228</code> (Log4Shell)</td>
+</tr>
+<tr class="even">
+<td>CVSS</td>
+<td>La note de gravité d’une faille, de 0 à 10</td>
+</tr>
+<tr class="odd">
+<td>Faux positif</td>
+<td>Une alerte qui n’est pas une vraie faille</td>
+</tr>
+<tr class="even">
+<td>OWASP Top 10</td>
+<td>La liste des 10 risques web les plus courants (injection, contrôle d’accès cassé…)</td>
+</tr>
+<tr class="odd">
+<td>Moindre privilège</td>
+<td>Ne donner que les droits strictement nécessaires</td>
+</tr>
+<tr class="even">
+<td>SBOM</td>
+<td>La liste de tous les composants d’un logiciel (comme une liste d’ingrédients)</td>
+</tr>
+<tr class="odd">
+<td>Vault</td>
+<td>Un coffre-fort à secrets (HashiCorp Vault)</td>
+</tr>
+</tbody>
+</table>
+<div class="box">
+<p><strong>Pratique : scanner ton image et ton dépôt</strong></p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Scanner l&#39;image nginx avec Trivy (sans rien installer)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> aquasec/trivy image nginx:alpine</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Seulement les failles graves, et un code retour 1 s&#39;il y en a (pour casser un pipeline)</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> aquasec/trivy image <span class="at">--severity</span> HIGH,CRITICAL <span class="at">--exit-code</span> 1 nginx:alpine</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="va">$?</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Chercher des secrets dans ton dépôt Git</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/projets/affiche</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-v</span> <span class="st">&quot;</span><span class="va">$(</span><span class="bu">pwd</span><span class="va">)</span><span class="st">&quot;</span>:/repo zricethezav/gitleaks:latest detect <span class="at">--source</span> /repo <span class="at">-v</span></span></code></pre></div>
+</div>
+<h3 id="questions-dentretien-4">Questions d’entretien</h3>
+<details><summary><strong>SAST ou DAST ?</strong></summary><p>🔧 Tech : le SAST lit le code sans l’exécuter, tôt, à chaque merge
+request (SonarQube). Le DAST attaque l’appli qui tourne, comme un
+pirate, plus tard, en recette (OWASP ZAP). Ils se complètent : le SAST
+trouve une requête SQL mal construite, le DAST voit qu’une page est
+exposée sans authentification.</p>
+<p>👔 Manager : le SAST coûte peu et trouve tôt ; le DAST trouve ce
+qu’on ne voit qu’en vrai. Corriger tôt coûte beaucoup moins cher que
+corriger en prod.</p></details>
+<details><summary><strong>Un développeur a poussé un mot de passe dans Git. Que fais-tu
+?</strong></summary><p>🔧 Tech : d’abord je <strong>change le mot de passe</strong>
+(révoquer la clé), car il faut le considérer comme volé. Ensuite je le
+retire du code et je le mets dans une variable masquée ou Vault.
+Nettoyer l’historique (git filter-repo) vient après et ne suffit pas
+seul. Puis j’ajoute gitleaks au pipeline.</p>
+<p>👔 Manager : on traite comme un incident de sécurité : on limite
+l’impact tout de suite, on prévient la sécurité, et on ajoute un
+contrôle automatique pour éviter la récidive, sans chercher un
+coupable.</p></details>
+<details><summary><strong>Le scan trouve 200 vulnérabilités. Par où commences-tu
+?</strong></summary><p>🔧 Tech : je filtre CRITICAL et HIGH, je regarde celles qui ont un
+correctif disponible, et si le composant est vraiment exposé. Souvent,
+changer l’image de base (une version récente ou alpine/slim) en corrige
+une grande partie d’un coup.</p>
+<p>👔 Manager : je priorise par risque réel, je fixe une règle claire («
+pas de CRITICAL en prod ») et je ne bloque pas les équipes sur des
+alertes sans impact.</p></details>
+<div class="warn box">
+<p><strong>Piège</strong> : « on bloque le pipeline à la moindre faille ». Ça paraît sérieux mais tout le monde finit par désactiver le scan. Le bon discours : seuil clair, priorisation, exceptions documentées.</p>
+</div>
+<h3 id="exercices-4">Exercices</h3>
+<ul>
+<li><strong>S1.</strong> Lance Trivy sur <code>nginx:alpine</code> puis sur <code>nginx:latest</code>. Compare le nombre de failles HIGH et CRITICAL. Pourquoi cette différence ?</li>
+<li><strong>S2.</strong> Dans un dossier de test (jamais dans un vrai projet), crée un fichier avec une fausse clé AWS <code>AKIAIOSFODNN7EXAMPLE</code>, commite-le, et lance gitleaks. Que se passe-t-il ?</li>
+<li><strong>S3.</strong> Ajoute à ton Dockerfile une ligne pour ne pas tourner en root. Indice : l’image <code>nginxinc/nginx-unprivileged</code> existe.</li>
+</ul>
+<h2 id="production">7. IT Production / Operations</h2>
+<h3 id="au-quotidien-5">Au quotidien</h3>
+<p><strong>Analogie</strong> : le <strong>chef d’atelier de nuit et de jour</strong>. Les machines ont été construites par d’autres ; lui les garde en marche, voit l’alarme avant les clients, répare vite et note tout.</p>
+<p>On dit aussi « le <strong>run</strong> » (par opposition au « build »). Une journée type :</p>
+<ul>
+<li>Regarder la <strong>supervision</strong> : les écrans d’alertes (Zabbix, Centreon, Nagios, Grafana, Dynatrace).</li>
+<li>Traiter les <strong>incidents</strong> dans l’outil de tickets (ServiceNow, Jira Service Management).</li>
+<li>Réaliser des <strong>changements</strong> planifiés : MEP, patchs, redémarrages.</li>
+<li>Faire les <strong>contrôles</strong> du matin : sauvegardes OK ? batchs de nuit OK ? disques pas pleins ?</li>
+<li>Tenir à jour les <strong>procédures</strong> et la base de connaissances.</li>
+<li>Faire des <strong>astreintes</strong> (être joignable la nuit ou le week-end, à tour de rôle).</li>
+</ul>
+<h3 id="itil-en-simple">ITIL en simple</h3>
+<p>ITIL est le recueil de bonnes pratiques de la production (version actuelle : ITIL 4). Les recruteurs veulent surtout que tu fasses la différence entre ces mots :</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mot</th>
+<th>En simple</th>
+<th>Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Incident</strong></td>
+<td>Quelque chose ne marche plus : on <strong>rétablit</strong> vite</td>
+<td>Le site ne répond plus</td>
+</tr>
+<tr class="even">
+<td><strong>Problème</strong></td>
+<td>La <strong>cause</strong> d’un ou plusieurs incidents : on la cherche et on l’élimine</td>
+<td>Le disque se remplit chaque lundi à cause d’un log qui ne tourne pas</td>
+</tr>
+<tr class="odd">
+<td><strong>Changement</strong></td>
+<td>Toute modification de la prod, <strong>validée</strong> avant</td>
+<td>MEP de la v2, patch de sécurité</td>
+</tr>
+<tr class="even">
+<td><strong>Demande</strong> (request)</td>
+<td>Un service normal demandé</td>
+<td>Créer un compte, ouvrir un accès</td>
+</tr>
+<tr class="odd">
+<td><strong>SLA</strong></td>
+<td>L’engagement de service promis au client</td>
+<td>Disponibilité 99,9 %, P1 traité en 4 h</td>
+</tr>
+<tr class="even">
+<td><strong>P1 à P4</strong></td>
+<td>La priorité = impact × urgence</td>
+<td>P1 : tout le monde est bloqué</td>
+</tr>
+<tr class="odd">
+<td><strong>MTTR</strong></td>
+<td>Temps moyen pour rétablir</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><strong>Post-mortem</strong></td>
+<td>Analyse après un gros incident, <strong>sans chercher de coupable</strong></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><strong>CAB</strong></td>
+<td>Le comité qui valide les changements importants</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Types de changement : <strong>standard</strong> (pré-approuvé, routinier), <strong>normal</strong> (passe en validation/CAB), <strong>urgent</strong> (pour corriger vite un incident grave).</p>
+<h3 id="la-méthode-face-à-un-incident">La méthode face à un incident</h3>
+<ol type="1">
+<li><strong>Constater</strong> : quelle alerte, depuis quand, combien d’utilisateurs touchés ? → donne la priorité.</li>
+<li><strong>Communiquer</strong> : ouvrir/prendre le ticket, prévenir selon la procédure.</li>
+<li><strong>Diagnostiquer</strong> : qu’est-ce qui a changé ? logs, métriques, état des services.</li>
+<li><strong>Rétablir</strong> : appliquer la procédure connue (redémarrer, libérer de l’espace, rollback). Le but est de <strong>remettre le service</strong>, pas de tout comprendre.</li>
+<li><strong>Vérifier</strong> que c’est revenu, et <strong>clôturer</strong> le ticket avec ce qui a été fait.</li>
+<li>Si ça revient : ouvrir un <strong>problème</strong> pour la cause racine.</li>
+</ol>
+<div class="box">
+<p><strong>Diagnostic Linux de base (« le serveur ne va pas bien »)</strong></p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">uptime</span>                    <span class="co"># charge de la machine</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">df</span> <span class="at">-h</span>                     <span class="co"># un disque plein à 100 % ?</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">du</span> <span class="at">-sh</span> /var/log/<span class="pp">*</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-h</span> <span class="kw">|</span> <span class="fu">tail</span>   <span class="co"># quels logs sont énormes ?</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">free</span> <span class="at">-m</span>                   <span class="co"># mémoire</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ex">top</span>                       <span class="co"># quel processus mange le CPU ? (q pour quitter)</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="ex">systemctl</span> status nginx    <span class="co"># le service tourne ?</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="ex">journalctl</span> <span class="at">-u</span> nginx <span class="at">--since</span> <span class="st">&quot;1 hour ago&quot;</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">tail</span> <span class="at">-n</span> 200 /var/log/nginx/error.log <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-i</span> error</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a><span class="ex">ss</span> <span class="at">-tulpn</span>                 <span class="co"># quels ports écoutent ?</span></span></code></pre></div>
+</div>
+<h3 id="questions-dentretien-5">Questions d’entretien</h3>
+<details><summary><strong>Différence entre un incident et un problème ?</strong></summary><p>🔧 Tech : l’incident, je rétablis : le disque est plein, je purge les
+vieux logs, le service repart. Le problème, je cherche pourquoi ça
+arrive : la rotation des logs n’est pas configurée, je corrige logrotate
+pour que ça ne se reproduise pas.</p>
+<p>👔 Manager : l’incident vise la reprise du service le plus vite
+possible ; le problème vise à réduire le nombre d’incidents futurs.</p></details>
+<details><summary><strong>Il est 3 h du matin, tu es d’astreinte, une alerte arrive. Que
+fais-tu ?</strong></summary><p>🔧 Tech : je confirme que l’alerte est réelle (le service répond-il ?
+<code>curl</code>, tableau de bord), je regarde la procédure liée à
+cette alerte, j’applique, je vérifie. Si je ne trouve pas en un temps
+raisonnable ou si ça dépasse la procédure, j’escalade au niveau 2 ou à
+l’expert d’astreinte.</p>
+<p>👔 Manager : je trace tout dans le ticket en temps réel, je respecte
+la procédure d’escalade, et je ne fais pas de changement risqué seul la
+nuit sans accord.</p></details>
+<details><summary><strong>Tu as fait une erreur en production. Comment réagis-tu
+?</strong></summary><p>🔧 Tech : je le dis tout de suite, je donne exactement ce que j’ai
+fait (commandes, heure) pour aider au diagnostic, et je participe à la
+correction.</p>
+<p>👔 Manager : la transparence immédiate réduit l’impact ; cacher une
+erreur la rend pire. Après, je propose une amélioration (procédure,
+contrôle automatique) pour que personne ne la refasse.</p></details>
+<details><summary><strong>C’est quoi une bonne alerte ?</strong></summary><p>🔧 Tech : elle signale un vrai impact ou un risque proche (disque à
+90 % et qui monte), elle dit quoi faire (lien vers la procédure), et
+elle ne sonne pas pour rien. Trop d’alertes inutiles, et on finit par
+ignorer la vraie.</p>
+<p>👔 Manager : moins d’alertes mais justes, c’est moins de fatigue
+d’astreinte et des incidents traités plus vite.</p></details>
+<div class="warn box">
+<p><strong>Piège</strong> : « je redémarre le serveur ». Parfois oui, mais pas sans avoir <strong>noté</strong> l’état (logs, processus) avant, sinon on perd les indices pour la cause. Et en prod, on suit la procédure.</p>
+</div>
+<h3 id="exercices-5">Exercices</h3>
+<ul>
+<li><strong>P1.</strong> Ton affiche ne s’affiche plus. Écris les 5 commandes que tu lances, dans l’ordre, et pourquoi.</li>
+<li><strong>P2.</strong> Classe en incident, problème, changement ou demande : (a) le site est en erreur 500 ; (b) mettre à jour nginx samedi ; (c) le site tombe chaque nuit à 2 h ; (d) un collègue veut un accès au serveur.</li>
+<li><strong>P3.</strong> Écris un mini post-mortem (5 lignes : quoi, impact, cause, correction, action pour éviter) pour « le disque était plein et le site est tombé 40 minutes ».</li>
+</ul>
+<h2 id="batch">8. Batch operations et Control-M</h2>
+<h3 id="au-quotidien-6">Au quotidien</h3>
+<p><strong>Analogie</strong> : une <strong>cuisine de restaurant la nuit</strong>. Il y a des dizaines de recettes (les jobs) qui doivent être faites dans le bon ordre : on ne peut pas monter le gâteau avant que la pâte ait cuit. Le <strong>chef d’orchestre</strong> (l’ordonnanceur) lance chaque recette à son heure, seulement quand la précédente est réussie. L’opérateur batch surveille la cuisine, et si une recette rate, il sait s’il faut la relancer, la sauter ou appeler le chef.</p>
+<p>Un <strong>batch</strong>, c’est un traitement automatique sans utilisateur devant : calcul des salaires, facturation de fin de mois, import des fichiers de la banque, sauvegardes, envoi des relevés. Souvent la <strong>nuit</strong> (la « <strong>fenêtre batch</strong> ») pour ne pas gêner les utilisateurs de jour, et il doit être fini avant l’ouverture.</p>
+<p>Le travail :</p>
+<ul>
+<li>Surveiller le <strong>plan de production</strong> de la nuit (les jobs du jour).</li>
+<li>Réagir aux jobs en échec : lire la <strong>sortie</strong> (sysout/log), suivre les <strong>consignes</strong>, <strong>relancer</strong> (rerun) ou escalader.</li>
+<li>Faire des actions : mettre en attente (hold), forcer un job, confirmer, sauter.</li>
+<li>Créer et modifier des jobs selon les demandes (en préprod puis en prod).</li>
+<li>Vérifier que les chaînes critiques sont finies à l’heure (le <strong>SLA</strong> batch).</li>
+</ul>
+<h3 id="le-vocabulaire-de-lordonnancement">Le vocabulaire de l’ordonnancement</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mot</th>
+<th>En simple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Job</td>
+<td>Une tâche : un script, une commande, un transfert de fichier</td>
+</tr>
+<tr class="even">
+<td>Chaîne</td>
+<td>Une suite de jobs liés, du premier au dernier</td>
+</tr>
+<tr class="odd">
+<td>Dépendance / condition</td>
+<td>« Ce job attend que l’autre soit OK »</td>
+</tr>
+<tr class="even">
+<td>Code retour</td>
+<td><code>0</code> = OK ; autre chose = échec (selon les règles du job)</td>
+</tr>
+<tr class="odd">
+<td>Rerun / reprise</td>
+<td>Relancer un job après correction, sans tout recommencer</td>
+</tr>
+<tr class="even">
+<td>Calendrier</td>
+<td>Les jours où le job doit tourner (jours ouvrés, fin de mois…)</td>
+</tr>
+<tr class="odd">
+<td>Fenêtre batch</td>
+<td>La plage horaire où les batchs doivent tourner (ex. 20 h → 6 h)</td>
+</tr>
+<tr class="even">
+<td>Consigne</td>
+<td>Ce que l’opérateur doit faire si tel job tombe en erreur</td>
+</tr>
+<tr class="odd">
+<td>File watcher</td>
+<td>Un job qui attend qu’un fichier arrive pour démarrer</td>
+</tr>
+</tbody>
+</table>
+<h3 id="control-m-en-simple">Control-M en simple</h3>
+<p>Control-M est l’ordonnanceur de <strong>BMC</strong>, très utilisé dans les banques, assurances et grandes entreprises.</p>
+<p><strong>L’architecture</strong></p>
+<ul>
+<li><strong>Control-M/Enterprise Manager (EM)</strong> : le poste central et l’interface (le client Control-M ou l’interface web) où l’on définit et surveille les jobs.</li>
+<li><strong>Control-M/Server</strong> : le cerveau qui décide quand lancer chaque job.</li>
+<li><strong>Control-M/Agent</strong> : installé sur chaque machine où les jobs s’exécutent ; il lance la commande et renvoie le résultat.</li>
+</ul>
+<p><strong>Les objets</strong></p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Objet</th>
+<th>En simple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Folder</strong> (anciennement « table »)</td>
+<td>Un dossier qui regroupe les jobs d’une même appli ou chaîne</td>
+</tr>
+<tr class="even">
+<td><strong>Job</strong></td>
+<td>La définition : quoi lancer (commande ou script), où (host / agent), avec quel utilisateur</td>
+</tr>
+<tr class="odd">
+<td><strong>Conditions In / Out</strong></td>
+<td>Le lien entre jobs : le job A, une fois OK, « pose » une condition Out ; le job B l’attend en condition In</td>
+</tr>
+<tr class="even">
+<td><strong>Calendrier / règles de planification</strong></td>
+<td>Quels jours le job est « commandé » (jours ouvrés, 1er du mois…)</td>
+</tr>
+<tr class="odd">
+<td><strong>Ressources</strong></td>
+<td>Limitent le nombre de jobs en même temps (ex. 3 jobs max sur la base)</td>
+</tr>
+<tr class="even">
+<td><strong>Actions On/Do</strong></td>
+<td>« Si code retour = 4, alors relancer / envoyer un mail / poser une condition »</td>
+</tr>
+<tr class="odd">
+<td><strong>New Day Procedure</strong></td>
+<td>Chaque jour, à une heure fixe, Control-M charge les jobs du jour dans le plan actif</td>
+</tr>
+<tr class="even">
+<td><strong>Order / Force</strong></td>
+<td>Order : charger le job s’il est prévu aujourd’hui. Force : le charger même s’il n’est pas prévu</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Les statuts à reconnaître à l’écran (Monitoring)</strong></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Statut</th>
+<th>Couleur habituelle</th>
+<th>Signification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Wait Condition / Wait Time / Wait Resource</td>
+<td>Gris</td>
+<td>Il attend une condition, une heure ou une ressource</td>
+</tr>
+<tr class="even">
+<td>Wait User</td>
+<td></td>
+<td>Il attend une confirmation manuelle</td>
+</tr>
+<tr class="odd">
+<td>Executing</td>
+<td>Jaune</td>
+<td>En cours</td>
+</tr>
+<tr class="even">
+<td>Ended OK</td>
+<td>Vert</td>
+<td>Terminé avec succès</td>
+</tr>
+<tr class="odd">
+<td>Ended Not OK</td>
+<td>Rouge</td>
+<td>En échec : à traiter</td>
+</tr>
+<tr class="even">
+<td>Held</td>
+<td></td>
+<td>Mis en pause par un opérateur</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Les actions de l’opérateur</strong> (clic droit sur un job) : <em>Log</em> (l’historique du job), <em>Output / Sysout</em> (la sortie du script, c’est là qu’on lit l’erreur), <em>Why</em> (pourquoi il ne démarre pas : quelle condition manque), <em>Rerun</em>, <em>Hold / Free</em>, <em>Kill</em>, <em>Confirm</em>, <em>Set to OK</em> (forcer en vert, seulement si la consigne le permet), <em>Bypass</em> (le lancer sans attendre ses conditions).</p>
+<p><strong>Jobs as Code</strong> : Control-M a une <strong>Automation API</strong> : les jobs s’écrivent en <strong>JSON</strong>, se versionnent dans Git et se déploient depuis un pipeline (<code>ctm build</code>, <code>ctm run</code>, <code>ctm deploy</code>). Pour pratiquer gratuitement, BMC propose le <strong>Control-M Workbench</strong> (une image Docker de démonstration ; voir la documentation BMC). C’est un bon pont entre le batch et le DevOps à mentionner en entretien.</p>
+<div class="box">
+<p><strong>À quoi ressemble un job en JSON (Automation API)</strong></p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode json"><code class="sourceCode json"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&quot;Facturation&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;Type&quot;</span><span class="fu">:</span> <span class="st">&quot;Folder&quot;</span><span class="fu">,</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;ExtractionFichiers&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;Type&quot;</span><span class="fu">:</span> <span class="st">&quot;Job:Command&quot;</span><span class="fu">,</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;Command&quot;</span><span class="fu">:</span> <span class="st">&quot;/opt/batch/extract.sh&quot;</span><span class="fu">,</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;RunAs&quot;</span><span class="fu">:</span> <span class="st">&quot;batchuser&quot;</span><span class="fu">,</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;Host&quot;</span><span class="fu">:</span> <span class="st">&quot;srv-batch01&quot;</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">},</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;CalculFactures&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;Type&quot;</span><span class="fu">:</span> <span class="st">&quot;Job:Command&quot;</span><span class="fu">,</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;Command&quot;</span><span class="fu">:</span> <span class="st">&quot;/opt/batch/calcul.sh&quot;</span><span class="fu">,</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;RunAs&quot;</span><span class="fu">:</span> <span class="st">&quot;batchuser&quot;</span><span class="fu">,</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;Host&quot;</span><span class="fu">:</span> <span class="st">&quot;srv-batch01&quot;</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">},</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&quot;Flow&quot;</span><span class="fu">:</span> <span class="fu">{</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;Type&quot;</span><span class="fu">:</span> <span class="st">&quot;Flow&quot;</span><span class="fu">,</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&quot;Sequence&quot;</span><span class="fu">:</span> <span class="ot">[</span><span class="st">&quot;ExtractionFichiers&quot;</span><span class="ot">,</span> <span class="st">&quot;CalculFactures&quot;</span><span class="ot">]</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">}</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">}</span></span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div>
+<p>Le <code>Flow</code> crée les conditions : <code>CalculFactures</code> ne démarre que si <code>ExtractionFichiers</code> finit OK.</p>
+</div>
+<h3 id="control-m-en-mode-jobs-as-code-ce-que-demandent-les-offres-récentes">Control-M en mode Jobs as Code (ce que demandent les offres récentes)</h3>
+<p>Les offres d’ingénieur ordonnancement demandent de plus en plus : <strong>Automation API</strong>, <strong>CTM/CLI</strong>, <strong>Application Integrator</strong>, <strong>Jobs as Code</strong>, <strong>Git</strong> et <strong>CI/CD</strong>. L’idée : les jobs ne sont plus créés à la main dans l’interface, mais <strong>écrits en JSON, rangés dans Git, relus en merge request et déployés par un pipeline</strong>, comme du code.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Élément</th>
+<th>En simple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Automation API</strong></td>
+<td>L’API REST de Control-M, utilisable aussi en ligne de commande avec <code>ctm</code></td>
+</tr>
+<tr class="even">
+<td><strong>CTM/CLI</strong></td>
+<td>La commande <code>ctm</code> : construire, tester, déployer, lancer, suivre des jobs depuis un terminal ou un pipeline</td>
+</tr>
+<tr class="odd">
+<td><strong>Application Integrator</strong></td>
+<td>Un outil pour créer ses <strong>propres types de jobs</strong> (plug-ins) quand une appli n’a pas d’intégration toute prête, par exemple appeler une API REST</td>
+</tr>
+<tr class="even">
+<td><strong>Ressources</strong></td>
+<td><em>Quantitatives</em> : un nombre de jetons (« 5 jobs max sur la base ») ; <em>de contrôle</em> : accès exclusif ou partagé à une chose</td>
+</tr>
+<tr class="odd">
+<td><strong>Alerting</strong></td>
+<td>Actions On/Do (<em>Notify</em>, <em>Shout</em>, mail), fenêtre des alertes, et pilotage de l’heure de fin d’un service (SLA)</td>
+</tr>
+<tr class="even">
+<td><strong>Services / SLA</strong></td>
+<td>Une chaîne métier avec une heure de fin attendue ; Control-M prévient <strong>avant</strong> si elle risque d’être en retard</td>
+</tr>
+</tbody>
+</table>
+<div class="box">
+<p><strong>Les commandes <code>ctm</code> à connaître</strong></p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ctm</span> environment add dev <span class="st">&quot;https://serveur-ctm:8443/automation-api&quot;</span> user motdepasse</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ctm</span> build Facturation.json          <span class="co"># vérifie la syntaxe et les règles, sans rien déployer</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ctm</span> run Facturation.json            <span class="co"># lance les jobs une fois, pour tester</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="ex">ctm</span> deploy Facturation.json         <span class="co"># enregistre la définition dans Control-M</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="ex">ctm</span> run status <span class="op">&lt;</span>runId<span class="op">&gt;</span>              # où en est le lancement <span class="pp">?</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="ex">ctm</span> deploy jobs::get <span class="at">-s</span> <span class="st">&quot;server=*&amp;folder=Facturation&quot;</span>   <span class="co"># exporter un folder existant en JSON</span></span></code></pre></div>
+<p><strong>Le pipeline Jobs as Code</strong> (GitLab CI) : un développeur modifie <code>Facturation.json</code> dans une branche → merge request relue → le pipeline fait <code>ctm build</code> (contrôle) puis <code>ctm deploy</code> vers la recette → après validation, déploiement en production. Avantages : historique de chaque modification, relecture à quatre yeux, retour arrière avec Git, mêmes jobs d’un environnement à l’autre (avec des variables par environnement).</p>
+</div>
+<details><summary><strong>Pourquoi passer aux Jobs as Code ?</strong></summary><p>🔧 Tech : les définitions sont versionnées dans Git, relues en merge
+request, testées par <code>ctm build</code> et déployées de façon
+identique sur chaque environnement. Plus de différence « manuelle »
+entre recette et prod, et un retour arrière simple.</p>
+<p>👔 Manager : moins d’erreurs humaines lors des MEP, une traçabilité
+complète pour les audits, et des équipes de dev plus autonomes sur leurs
+propres jobs, avec des règles communes.</p></details>
+<details><summary><strong>Comment optimiser une fenêtre batch trop courte ?</strong></summary><p>🔧 Tech : je regarde la chaîne critique (le plus long chemin de
+dépendances), je parallélise ce qui ne dépend pas l’un de l’autre, je
+supprime les attentes inutiles (heures fixes remplacées par des
+conditions), j’ajuste les ressources quantitatives, et je travaille avec
+les devs sur les jobs les plus longs (index en base, volumes).</p>
+<p>👔 Manager : je mesure les durées sur plusieurs semaines pour cibler
+les 20 % de jobs qui coûtent 80 % du temps, et je sécurise l’heure de
+fin du SLA avec une alerte anticipée.</p></details>
+<h3 id="les-autres-ordonnanceurs-pour-comparer-en-entretien">Les autres ordonnanceurs (pour comparer en entretien)</h3>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Outil</th>
+<th>Éditeur</th>
+<th>À savoir</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>cron</strong></td>
+<td>Linux (gratuit)</td>
+<td>Planifie à l’heure sur <strong>une</strong> machine ; pas de dépendances entre jobs, pas de vue centrale</td>
+</tr>
+<tr class="even">
+<td><strong>Control-M</strong></td>
+<td>BMC</td>
+<td>Le plus répandu en grande entreprise ; folders, conditions, interface graphique, Automation API</td>
+</tr>
+<tr class="odd">
+<td><strong>Autosys</strong></td>
+<td>Broadcom</td>
+<td>Jobs définis en langage <strong>JIL</strong> ; commandes <code>autorep</code> (voir l’état), <code>sendevent</code> (agir)</td>
+</tr>
+<tr class="even">
+<td><strong>Dollar Universe ($U)</strong></td>
+<td>Broadcom</td>
+<td>Uprocs (les traitements) regroupées en sessions ; courant en France</td>
+</tr>
+<tr class="odd">
+<td><strong>VTOM</strong></td>
+<td>Absyss</td>
+<td>Ordonnanceur français, fréquent dans les entreprises françaises</td>
+</tr>
+<tr class="even">
+<td><strong>IBM Workload Scheduler (TWS)</strong></td>
+<td>IBM / HCL</td>
+<td>Courant sur mainframe et dans les banques</td>
+</tr>
+<tr class="odd">
+<td><strong>Airflow</strong></td>
+<td>Apache (gratuit)</td>
+<td>Chaînes écrites en Python (DAG) ; surtout pour la data</td>
+</tr>
+</tbody>
+</table>
+<p>Les principes sont <strong>les mêmes partout</strong> : jobs, dépendances, calendriers, codes retour, reprise. Dis-le en entretien : « Je connais les principes de l’ordonnancement ; passer d’un outil à l’autre, c’est surtout apprendre une nouvelle interface. »</p>
+<div class="box">
+<p><strong>cron en 1 minute</strong></p>
+<pre class="text"><code># minute heure jour-du-mois mois jour-de-semaine  commande
+  30     2     *            *    1-5              /opt/batch/sauvegarde.sh</code></pre>
+<p>« À 2 h 30, du lundi au vendredi ». <code>crontab -e</code> pour modifier, <code>crontab -l</code> pour lister.</p>
+</div>
+<h3 id="questions-dentretien-6">Questions d’entretien</h3>
+<details><summary><strong>Un job est en Ended Not OK à 3 h du matin. Que fais-tu
+?</strong></summary><p>🔧 Tech : j’ouvre l’<strong>Output</strong> pour lire l’erreur et le
+code retour. Je regarde la <strong>consigne</strong> du job. Si c’est
+une cause connue et que la consigne le permet (fichier arrivé en retard,
+base momentanément indisponible), je corrige et je fais un
+<strong>Rerun</strong>. Sinon j’escalade à l’astreinte applicative. Je
+vérifie ensuite que la suite de la chaîne repart, et je note tout dans
+le ticket.</p>
+<p>👔 Manager : je regarde d’abord l’impact sur le SLA : la chaîne
+finira-t-elle avant l’ouverture ? Si non, je préviens tôt les bonnes
+personnes, plutôt qu’à 7 h.</p></details>
+<details><summary><strong>Un job ne démarre pas, il reste en attente. Pourquoi ?</strong></summary><p>🔧 Tech : j’utilise <strong>Why</strong> dans Control-M. Les causes
+classiques : une condition In pas encore posée (le job d’avant n’a pas
+fini ou est en échec), une heure de début pas atteinte, une ressource
+occupée, un job en Hold, ou l’agent injoignable.</p>
+<p>👔 Manager : je trouve le maillon bloquant de la chaîne et j’évalue
+le retard pour la suite.</p></details>
+<details><summary><strong>Rerun ou Set to OK ?</strong></summary><p>🔧 Tech : Rerun relance vraiment le traitement. Set to OK le passe en
+vert <strong>sans</strong> l’exécuter, ce qui débloque la suite : c’est
+dangereux car les jobs suivants vont croire que les données sont prêtes.
+Je ne le fais que si la consigne ou le responsable applicatif le
+demande.</p>
+<p>👔 Manager : un Set to OK non maîtrisé peut produire des données
+fausses (factures, paies). Il faut une validation et une trace.</p></details>
+<details><summary><strong>Quelle différence entre cron et Control-M ?</strong></summary><p>🔧 Tech : cron lance une commande à une heure sur une machine, c’est
+tout. Control-M gère des dépendances entre jobs sur plusieurs serveurs,
+des calendriers métier, des reprises, des alertes, et une vue centrale
+de toute la production.</p>
+<p>👔 Manager : pour quelques tâches simples, cron suffit. Pour des
+centaines de traitements critiques liés entre eux, il faut un
+ordonnanceur avec supervision et traçabilité.</p></details>
+<div class="warn box">
+<p><strong>Piège</strong> : relancer un job en boucle sans lire l’erreur. Si un job a planté parce qu’un fichier est absent, le relancer 5 fois ne crée pas le fichier, et un job mal conçu peut même <strong>traiter deux fois</strong> les mêmes données (double facturation).</p>
+</div>
+<h3 id="exercices-6">Exercices</h3>
+<ul>
+<li><strong>B1.</strong> Simule une chaîne de 3 jobs avec des scripts shell qui ne s’enchaînent que si le précédent finit avec le code <code>0</code> (solution à la fin).</li>
+<li><strong>B2.</strong> Fais échouer le job 2 (<code>exit 1</code>), observe que le job 3 ne part pas, « corrige » et relance seulement à partir du job 2.</li>
+<li><strong>B3.</strong> Écris la ligne cron qui lance <code>/opt/batch/fin_de_mois.sh</code> à 22 h le 1er de chaque mois.</li>
+<li><strong>B4.</strong> Écris la <strong>consigne</strong> d’exploitation de ton job 2 : que doit faire l’opérateur s’il tombe en erreur ?</li>
+</ul>
+<h2 id="resilience">9. Ingénieur IT Résilience (PCA / PRA)</h2>
+<h3 id="au-quotidien-7">Au quotidien</h3>
+<p><strong>Analogie</strong> : il ne répare pas l’incendie, il <strong>prépare l’usine pour qu’elle redémarre après l’incendie</strong> : une usine de secours prête, des copies des plans, des exercices d’évacuation réguliers, et la liste de qui fait quoi.</p>
+<ul>
+<li>Recenser ce qui est <strong>critique</strong> pour le métier et de quoi ça dépend (applis, serveurs, bases, flux, batchs, fournisseurs).</li>
+<li>Faire vivre le <strong>PCA</strong> et le <strong>PRA</strong> : documents, procédures, contacts.</li>
+<li>Organiser et suivre les <strong>tests de bascule</strong> sur le site de secours, puis les actions correctives.</li>
+<li>Vérifier les <strong>sauvegardes</strong> et surtout les <strong>restaurations</strong>.</li>
+<li>Tenir à jour la <strong>CMDB</strong> (la carte des dépendances) et les indicateurs pour la direction et les auditeurs.</li>
+</ul>
+<h3 id="vocabulaire-à-maîtriser-4">Vocabulaire à maîtriser</h3>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mot</th>
+<th>En simple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>PCA</strong> (plan de continuité d’activité)</td>
+<td>Comment l’entreprise <strong>continue à travailler</strong> pendant une crise (métier + IT)</td>
+</tr>
+<tr class="even">
+<td><strong>PRA</strong> (plan de reprise d’activité) / <strong>DRP</strong></td>
+<td>Comment on <strong>redémarre l’informatique</strong> après un sinistre</td>
+</tr>
+<tr class="odd">
+<td><strong>RTO</strong></td>
+<td>Durée maximale d’arrêt acceptable : « redémarré en moins de 4 h »</td>
+</tr>
+<tr class="even">
+<td><strong>RPO</strong></td>
+<td>Perte de données maximale acceptable : « au plus 15 minutes de données perdues »</td>
+</tr>
+<tr class="odd">
+<td><strong>BIA</strong> (analyse d’impact métier)</td>
+<td>Atelier avec le métier : que se passe-t-il si telle appli s’arrête 1 h, 1 jour, 1 semaine ? On en déduit RTO et RPO</td>
+</tr>
+<tr class="even">
+<td><strong>Haute disponibilité (HA)</strong></td>
+<td>Éviter la panne : 2 serveurs ou plus, load balancer, bascule automatique</td>
+</tr>
+<tr class="odd">
+<td><strong>Reprise après sinistre (DR)</strong></td>
+<td>Repartir après la panne d’un site entier : site de secours, réplication</td>
+</tr>
+<tr class="even">
+<td><strong>Sauvegarde 3-2-1</strong></td>
+<td>3 copies, sur 2 supports différents, dont 1 hors site (idéalement une copie non modifiable contre les ransomwares)</td>
+</tr>
+<tr class="odd">
+<td><strong>Bascule / failover</strong></td>
+<td>Passer du site principal au site de secours ; <strong>failback</strong> = revenir</td>
+</tr>
+<tr class="even">
+<td><strong>SPOF</strong></td>
+<td>Point unique de défaillance : s’il tombe, tout tombe</td>
+</tr>
+<tr class="odd">
+<td><strong>ISO 22301</strong></td>
+<td>La norme de la continuité d’activité</td>
+</tr>
+</tbody>
+</table>
+<p>Dans la finance, la résilience est aussi une <strong>obligation réglementaire</strong> (par exemple DORA dans l’Union européenne, et les exigences de la FINMA en Suisse) : savoir que ça existe et pourquoi suffit souvent en entretien, sauf si le poste est centré dessus.</p>
+<div class="box">
+<p><strong>HA ou PRA : la différence qui piège</strong></p>
+<ul>
+<li>La <strong>HA</strong> protège contre la panne d’<strong>un</strong> composant (un serveur tombe, l’autre prend le relais, souvent sans coupure).</li>
+<li>Le <strong>PRA</strong> protège contre la perte d’un <strong>site entier</strong> ou une corruption des données (incendie, ransomware). Exemple : une réplication en temps réel copie aussi… la corruption ou le chiffrement. Seule une <strong>sauvegarde</strong> ancienne et saine permet de revenir en arrière.</li>
+</ul>
+</div>
+<h3 id="questions-dentretien-7">Questions d’entretien</h3>
+<details><summary><strong>Quelle est la différence entre RTO et RPO ?</strong></summary><p>🔧 Tech : le RTO, c’est le temps pour redémarrer ; le RPO, c’est la
+quantité de données qu’on accepte de perdre, mesurée en temps. Un RPO de
+24 h, une sauvegarde par nuit suffit ; un RPO de quelques minutes
+demande une réplication (par exemple Oracle Data Guard) ou des
+sauvegardes des journaux très fréquentes.</p>
+<p>👔 Manager : ce sont des choix métier, pas techniques : plus le RTO
+et le RPO sont courts, plus la solution coûte cher. On les fixe avec le
+métier lors du BIA.</p></details>
+<details><summary><strong>Comment organises-tu un test de bascule ?</strong></summary><p>🔧 Tech : périmètre clair (quelles applis), scénario écrit, procédure
+de bascule et de retour, points de contrôle (services démarrés, données
+cohérentes, batchs relancés, flux qui passent), chronomètre pour mesurer
+le RTO réel.</p>
+<p>👔 Manager : créneau validé (souvent un week-end), métier prévenu et
+impliqué pour valider, critères de succès décidés avant, compte rendu
+avec les écarts et un plan d’action suivi jusqu’à la clôture.</p></details>
+<details><summary><strong>Une sauvegarde qui réussit tous les soirs, c’est suffisant
+?</strong></summary><p>🔧 Tech : non. Une sauvegarde n’est bonne que si on sait la
+<strong>restaurer</strong>. Il faut des tests de restauration réguliers,
+mesurer le temps de restauration et vérifier les données (sanity
+checks).</p>
+<p>👔 Manager : sans test de restauration, on ne sait pas si on tient le
+RTO promis. C’est d’ailleurs ce que vérifient les auditeurs.</p></details>
+<details><summary><strong>Les batchs de nuit en cas de bascule, tu y penses comment
+?</strong></summary><p>🔧 Tech : l’ordonnanceur doit aussi basculer ; il faut savoir quels
+jobs étaient en cours, à partir de quel point les relancer (points de
+reprise), et éviter de traiter deux fois les mêmes fichiers.</p>
+<p>👔 Manager : c’est souvent l’angle mort des PRA : l’infra redémarre,
+mais les traitements métier de la nuit ne sont pas cohérents. Il faut
+les inclure dans les tests.</p></details>
+<div class="warn box">
+<p><strong>Piège</strong> : dire « j’ai fait le PRA » si tu as <strong>participé</strong> aux tests. Dis exactement ton rôle : « j’ai participé aux tests de bascule sur le site de secours : j’étais en charge de [quoi] ».</p>
+</div>
+<h3 id="exercices-7">Exercices</h3>
+<ul>
+<li><strong>R1.</strong> Pour ton affiche Docker, donne un RTO et un RPO réalistes, puis décris comment tu la redémarrerais sur un autre PC si le tien brûlait (qu’est-ce qui doit être sauvegardé, et où ?).</li>
+<li><strong>R2.</strong> Écris le plan d’un test de bascule en 6 étapes pour une appli web avec une base de données.</li>
+<li><strong>R3.</strong> Cite 3 SPOF possibles dans une appli « serveur web + base Oracle + batch de nuit », et une parade pour chacun.</li>
+</ul>
+<h2 id="plan">10. Plan d’apprentissage sur 6 semaines</h2>
+<p>Environ <strong>1 h par jour en semaine</strong> et une séance plus longue le week-end. Chaque semaine finit par un <strong>oral</strong> : explique à voix haute (ou à Momo) les questions de la partie, avec la version tech et la version manager.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Semaine</th>
+<th>Thème</th>
+<th>À faire</th>
+<th>Fini quand</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Bases Linux et réseau</td>
+<td>Tableau « bases communes », exercices P1 et I2, guide Docker parties 1 à 6</td>
+<td>Tu diagnostiques ton affiche arrêtée sans aide</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Production et ITIL</td>
+<td>Partie 7, exercices P2 et P3, lire une vraie procédure d’astreinte (en demander une à Momo)</td>
+<td>Tu expliques incident / problème / changement avec un exemple</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Batch et Control-M</td>
+<td>Partie 8, exercices B1 à B4 ; si possible, tester le Control-M Workbench</td>
+<td>Tu expliques ta chaîne de 3 jobs et ce que tu fais si le job 2 plante</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>CI/CD et intégration</td>
+<td>Parties 3 et 4, exercices C1 à C3, I1 ; GitLab CI avec Momo</td>
+<td>Ton affiche se construit toute seule à chaque push</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>DevOps et DevSecOps</td>
+<td>Parties 5 et 6, exercices O1 à O3, S1 à S3 ; guide Docker partie 10</td>
+<td>Tu as un playbook qui marche et un scan Trivy commenté</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>TPO, résilience et entretiens blancs</td>
+<td>Parties 2 et 9, exercices T1, T2, R1 à R3 ; partie 0 ; 2 entretiens blancs (un tech, un manager)</td>
+<td>Tu fais ta présentation en 1 minute sans lire</td>
+</tr>
+</tbody>
+</table>
+<div class="box">
+<p><strong>Ton portfolio à montrer en entretien</strong> (tout ce qui est vrai et vérifiable)</p>
+<ul>
+<li>Le site affiche dans Docker, publié sur GitHub Pages.</li>
+<li>Un pipeline qui construit l’image automatiquement.</li>
+<li>Un playbook Ansible.</li>
+<li>Un rapport de scan Trivy, et ce que tu en as conclu.</li>
+<li>Ta chaîne batch simulée avec ses consignes.</li>
+</ul>
+<p>Un recruteur préfère 5 petites choses réelles à 20 mots-clés sur un CV.</p>
+</div>
+<h2 id="solutions">Solutions des exercices</h2>
+<div class="box">
+<p><strong>T1.</strong> Exemple : <em>En tant que visiteur, je veux voir le vainqueur du dernier duel afin de connaître le résultat.</em> Critères : la page affiche le nom du vainqueur ; elle est accessible depuis l’accueil par un lien ; elle s’affiche bien sur téléphone. Autres idées : version HTTPS, image scannée sans CRITICAL, déploiement automatique sur push.</p>
+<p><strong>T2.</strong> Must : HTTPS (sécurité des visiteurs) et scanner l’image (pas de faille connue livrée). Should : corriger la faute sur l’accueil (petit effort, image de marque). Could : page contact. Won’t (pour cette fois) : changer la couleur du titre. Il n’y a pas une seule bonne réponse : ce qui compte, c’est <strong>justifier</strong> par la valeur, le risque et l’effort.</p>
+</div>
+<div class="box">
+<p><strong>C1.</strong> Build : entrée = le code (index.html, Dockerfile) ; sortie = une image. Test : entrée = l’image ou le code ; sortie = OK/KO. Package : entrée = l’image testée ; sortie = l’image taguée (<code>v1</code>, ou le hash du commit) poussée dans un registry. Deploy : entrée = l’image du registry ; sortie = le site en ligne.</p>
+<p><strong>C2.</strong> Fichier <code>.github/workflows/build.yml</code> :</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">name</span><span class="kw">:</span><span class="at"> build</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">on</span><span class="kw">:</span><span class="at"> </span><span class="kw">[</span><span class="at">push</span><span class="kw">]</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">jobs</span><span class="kw">:</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">build</span><span class="kw">:</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">runs-on</span><span class="kw">:</span><span class="at"> ubuntu-latest</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">steps</span><span class="kw">:</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">uses</span><span class="kw">:</span><span class="at"> actions/checkout@v4</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">run</span><span class="kw">:</span><span class="at"> docker build -t affiche:${{ github.sha }} .</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="kw">-</span><span class="at"> </span><span class="fu">run</span><span class="kw">:</span><span class="at"> docker run -d -p 8080:80 --name test affiche:${{ github.sha }} &amp;&amp; sleep 2 &amp;&amp; curl -s localhost:8080 | grep &quot;LE GRAND DUEL&quot;</span></span></code></pre></div>
+<p>Pousse-le ; l’onglet <strong>Actions</strong> du dépôt montre le pipeline. Le dernier <code>run</code> est un vrai petit test : si le titre n’est pas trouvé, <code>grep</code> renvoie 1 et le pipeline devient rouge.</p>
+<p><strong>C3.</strong> Rolling : on remplace les serveurs un par un, pas de coupure, mais pendant un moment deux versions tournent. Blue/green : la nouvelle version tourne à côté, on bascule tout le trafic d’un coup, retour arrière immédiat, mais il faut le double de ressources. Canary : on envoie une petite part des utilisateurs sur la nouvelle version, on observe, puis on augmente.</p>
+</div>
+<div class="box">
+<p><strong>I1.</strong> Avant : version v2 validée en recette, créneau validé, utilisateurs prévenus, <code>docker images</code> pour garder la v1 disponible. Pendant : <code>docker build -t affiche:v2 .</code>, <code>docker rm -f affiche</code>, <code>docker run -d --name affiche -p 8080:80 affiche:v2</code>. Vérification : <code>docker ps</code>, <code>curl -s -o /dev/null -w "%{http_code}" http://localhost:8080</code> renvoie <code>200</code>, <code>docker logs affiche</code> sans erreur, contrôle visuel. Retour arrière : <code>docker rm -f affiche</code> puis <code>docker run -d --name affiche -p 8080:80 affiche:v1</code>.</p>
+<p><strong>I2.</strong> Quand l’affiche tourne : <code>200</code>. Quand elle est arrêtée : <code>000</code>, car <code>curl</code> n’arrive même pas à se connecter (aucun service n’écoute sur le port). Un <code>404</code> ou <code>500</code> voudrait dire que le serveur répond mais avec une erreur : ce n’est pas le même diagnostic.</p>
+</div>
+<div class="box">
+<p><strong>O1.</strong> Premier passage : les tâches nginx et copie sont <code>changed</code> (ou <code>ok</code> si nginx était déjà là). Deuxième passage : tout est <code>ok</code>, <code>changed=0</code>. C’est l’idempotence.</p>
+<p><strong>O2.</strong> Ajouter à la liste <code>tasks</code> :</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="kw">-</span><span class="at"> </span><span class="fu">name</span><span class="kw">:</span><span class="at"> nginx est démarré</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="at">      </span><span class="fu">ansible.builtin.service</span><span class="kw">:</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">name</span><span class="kw">:</span><span class="at"> nginx</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="at">        </span><span class="fu">state</span><span class="kw">:</span><span class="at"> started</span></span></code></pre></div>
+<p>Dans WSL sans systemd, le module peut échouer ; dans ce cas, c’est normal, explique-le : sur un vrai serveur Linux, ce module fonctionne.</p>
+<p><strong>O3.</strong> « Terraform construit la maison (crée les VM, le réseau, le cluster), Ansible la meuble (installe et configure les logiciels dedans). »</p>
+</div>
+<div class="box">
+<p><strong>S1.</strong> <code>nginx:alpine</code> a en général beaucoup moins de failles que <code>nginx:latest</code> (basée sur Debian), parce qu’elle contient beaucoup moins de paquets : moins de logiciels, moins de failles possibles. C’est un argument concret pour les images légères.</p>
+<p><strong>S2.</strong> gitleaks trouve la clé (règle de type « aws-access-token »), affiche le fichier, la ligne et le commit, et finit avec un code retour différent de 0 : dans un pipeline, le job échouerait. Supprime ensuite ce dossier de test.</p>
+<p><strong>S3.</strong> Remplace la première ligne du Dockerfile par <code>FROM nginxinc/nginx-unprivileged:alpine</code>. Cette image écoute sur le port <strong>8080</strong> dans le conteneur : lance-la avec <code>docker run -d -p 8080:8080 ...</code>. Vérifie avec <code>docker exec &lt;nom&gt; whoami</code> : la réponse n’est plus <code>root</code>.</p>
+</div>
+<div class="box">
+<p><strong>P1.</strong> <code>docker ps -a</code> (le conteneur tourne-t-il ou est-il « Exited » ?) ; <code>docker logs affiche</code> (une erreur au démarrage ?) ; <code>curl -I http://localhost:8080</code> (le port répond ?) ; <code>ss -tulpn | grep 8080</code> (qui écoute sur ce port ?) ; <code>df -h</code> (disque plein ?). Puis rétablir : <code>docker start affiche</code> ou relancer le <code>docker run</code>.</p>
+<p><strong>P2.</strong> (a) incident ; (b) changement ; (c) problème (incidents répétés, il faut la cause) ; (d) demande.</p>
+<p><strong>P3.</strong> Quoi : le site affiche était indisponible de 14 h 10 à 14 h 50. Impact : aucun visiteur ne pouvait voir la page. Cause : le disque était plein à cause de logs jamais purgés. Correction : suppression des vieux logs, redémarrage du conteneur. Action pour éviter : rotation automatique des logs et alerte quand le disque dépasse 80 %.</p>
+</div>
+<div class="box">
+<p><strong>B1.</strong> Dans <code>~/projets/batch</code>, crée trois scripts :</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/projets/batch <span class="kw">&amp;&amp;</span> <span class="bu">cd</span> ~/projets/batch</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;#!/bin/bash\necho &quot;Job1 : extraction&quot;\nexit 0\n&#39;</span> <span class="op">&gt;</span> job1.sh</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;#!/bin/bash\necho &quot;Job2 : calcul&quot;\nexit 0\n&#39;</span> <span class="op">&gt;</span> job2.sh</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">&#39;#!/bin/bash\necho &quot;Job3 : envoi&quot;\nexit 0\n&#39;</span> <span class="op">&gt;</span> job3.sh</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> +x job<span class="pp">*</span>.sh</span></code></pre></div>
+<p>Puis la chaîne <code>chaine.sh</code>, qui accepte un numéro de reprise :</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Usage : ./chaine.sh [numéro du job de départ]</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="va">DEPART</span><span class="op">=</span><span class="va">${1</span><span class="op">:-</span>1<span class="va">}</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> 1 2 3<span class="kw">;</span> <span class="cf">do</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="bu">[</span> <span class="st">&quot;</span><span class="va">$i</span><span class="st">&quot;</span> <span class="ot">-lt</span> <span class="st">&quot;</span><span class="va">$DEPART</span><span class="st">&quot;</span> <span class="bu">]</span> <span class="kw">&amp;&amp;</span> <span class="cf">continue</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">date</span> +%T<span class="va">)</span><span class="st"> Lancement job</span><span class="va">$i</span><span class="st">&quot;</span> <span class="kw">|</span> <span class="fu">tee</span> <span class="at">-a</span> chaine.log</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="ex">./job</span><span class="va">$i</span><span class="ex">.sh</span> <span class="op">&gt;&gt;</span> chaine.log <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="va">RC</span><span class="op">=</span><span class="va">$?</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="bu">[</span> <span class="va">$RC</span> <span class="ot">-ne</span> 0 <span class="bu">]</span><span class="kw">;</span> <span class="cf">then</span></span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">date</span> +%T<span class="va">)</span><span class="st"> job</span><span class="va">$i</span><span class="st"> ENDED NOT OK (code </span><span class="va">$RC</span><span class="st">) : chaîne arrêtée&quot;</span> <span class="kw">|</span> <span class="fu">tee</span> <span class="at">-a</span> chaine.log</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>    <span class="bu">exit</span> <span class="va">$RC</span></span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">fi</span></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>  <span class="bu">echo</span> <span class="st">&quot;</span><span class="va">$(</span><span class="fu">date</span> +%T<span class="va">)</span><span class="st"> job</span><span class="va">$i</span><span class="st"> ENDED OK&quot;</span> <span class="kw">|</span> <span class="fu">tee</span> <span class="at">-a</span> chaine.log</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div>
+<p><code>chmod +x chaine.sh</code> puis <code>./chaine.sh</code>.</p>
+<p><strong>B2.</strong> Mets <code>exit 1</code> dans <code>job2.sh</code>, lance <code>./chaine.sh</code> : le job 2 est « ENDED NOT OK » et le job 3 ne part pas. Remets <code>exit 0</code>, puis <code>./chaine.sh 2</code> : la reprise repart du job 2 sans refaire le job 1. C’est exactement l’idée d’un Rerun dans Control-M.</p>
+<p><strong>B3.</strong> <code>0 22 1 * * /opt/batch/fin_de_mois.sh</code></p>
+<p><strong>B4.</strong> Exemple : « Job2 (calcul) en erreur : 1. Lire la sortie dans chaine.log. 2. Si le message est “fichier absent”, vérifier l’arrivée du fichier d’entrée ; s’il est arrivé, relancer avec <code>./chaine.sh 2</code>. 3. Si autre erreur, ou deuxième échec : ne pas relancer, appeler l’astreinte applicative. 4. Ne jamais forcer la suite (pas de Set to OK) sans accord du responsable. Heure limite : la chaîne doit être finie à 6 h. »</p>
+</div>
+
+<footer>Programme de préparation aux entretiens, décembre 2026. <a href="Postes_DevOps_Production_Batch.docx" style="color:inherit">Télécharger la version Word</a> · <a href="../guide-docker/" style="color:inherit">Guide Docker</a></footer>
+</div></div>
+<script>{
+for(const p of document.querySelectorAll('pre')){const w=document.createElement('div');w.className='cb';p.replaceWith(w);w.appendChild(p);
+ const b=document.createElement('button');b.className='copy';b.type='button';b.textContent='Copier';w.appendChild(b);
+ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(p.innerText);b.textContent='Copié !'}catch(e){b.textContent='Sélectionnez le texte'}setTimeout(()=>b.textContent='Copier',1800)});}
+}</script>
+</body></html>
